@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitchen Layout Blueprint | مخطط المطبخ الشامل</title>
+    <meta name="description" content="Interactive electrical & plumbing layout plan for kitchen installation. مخطط تفاعلي لتوزيع كهرباء وسباكة المطبخ.">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --panel-bg: rgba(17, 24, 39, 0.7);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --accent-blue: #06b6d4;
+            --accent-blue-glow: rgba(6, 182, 212, 0.3);
+            --accent-orange: #f97316;
+            --accent-orange-glow: rgba(249, 115, 22, 0.3);
+            --accent-green: #10b981;
+            --accent-green-glow: rgba(16, 185, 129, 0.3);
+            --accent-purple: #8b5cf6;
+            --accent-purple-glow: rgba(139, 92, 246, 0.3);
+            --accent-water: #22d3ee;
+            --accent-water-glow: rgba(34, 211, 238, 0.3);
+            --accent-drain: #a16207;
+            --accent-drain-glow: rgba(161, 98, 7, 0.25);
+            --accent-hot: #ef4444;
+            --accent-hot-glow: rgba(239, 68, 68, 0.25);
+            --danger: #ef4444;
+            --font-en: 'Montserrat', sans-serif;
+            --font-ar: 'Tajawal', sans-serif;
+        }
+
+        .light-theme {
+            --bg-color: #f8fafc;
+            --panel-bg: rgba(255, 255, 255, 0.9);
+            --border-color: rgba(0, 0, 0, 0.08);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent-blue: #0284c7;
+            --accent-blue-glow: rgba(2, 132, 199, 0.2);
+            --accent-orange: #ea580c;
+            --accent-orange-glow: rgba(234, 88, 12, 0.2);
+            --accent-green: #059669;
+            --accent-green-glow: rgba(5, 150, 105, 0.2);
+            --accent-purple: #7c3aed;
+            --accent-purple-glow: rgba(124, 58, 237, 0.2);
+            --accent-water: #0891b2;
+            --accent-water-glow: rgba(8, 145, 178, 0.2);
+            --accent-drain: #92400e;
+            --accent-drain-glow: rgba(146, 64, 14, 0.2);
+            --accent-hot: #dc2626;
+            --accent-hot-glow: rgba(220, 38, 38, 0.2);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease; }
+
+        body {
+            font-family: var(--font-en);
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        [lang="ar"] { font-family: var(--font-ar); direction: rtl; }
+
+        .glass-panel {
+            background: var(--panel-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        header {
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1rem 1rem 0 1rem;
+        }
+
+        .header-title h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.2rem;
+        }
+
+        .header-title p { color: var(--text-secondary); font-size: 0.85rem; }
+
+        .header-actions { display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap; }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--accent-blue); }
+        .btn-primary { background: var(--accent-blue); color: #fff; border: none; }
+        .btn-primary:hover { background: #0891b2; box-shadow: 0 0 15px rgba(6,182,212,0.5); }
+
+        /* ─── TRADE SLICER ─── */
+        .trade-slicer-container {
+            margin: 0.8rem 1rem 0 1rem;
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .trade-slicer-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        .trade-toggle {
+            display: flex;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+
+        .trade-btn {
+            padding: 0.6rem 1.4rem;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.25s ease;
+        }
+
+        .trade-btn:not(:last-child) { border-right: 1px solid var(--border-color); }
+        [lang="ar"] .trade-btn:not(:last-child) { border-right: none; border-left: 1px solid var(--border-color); }
+
+        .trade-btn.active-elec {
+            background: linear-gradient(135deg, rgba(6,182,212,0.25), rgba(6,182,212,0.1));
+            color: var(--accent-blue);
+            box-shadow: inset 0 0 12px rgba(6,182,212,0.1);
+        }
+
+        .trade-btn.active-plumb {
+            background: linear-gradient(135deg, rgba(34,211,238,0.25), rgba(161,98,7,0.1));
+            color: var(--accent-water);
+            box-shadow: inset 0 0 12px rgba(34,211,238,0.1);
+        }
+
+        .trade-divider { color: var(--text-secondary); font-size: 0.8rem; }
+
+        /* ─── MAIN LAYOUT ─── */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 1.5rem;
+            padding: 1rem;
+            flex-grow: 1;
+        }
+
+        @media (max-width: 1024px) { .main-layout { grid-template-columns: 1fr; } }
+
+        .visualizer-card {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            position: relative;
+            min-height: 650px;
+        }
+
+        .view-selectors {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .view-btn {
+            padding: 0.45rem 0.9rem;
+            border-radius: 6px;
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .view-btn:hover { color: var(--text-primary); background: rgba(255,255,255,0.03); }
+        .view-btn.active { color: var(--accent-blue); border-color: var(--accent-blue-glow); background: var(--accent-blue-glow); }
+
+        .svg-container {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+            padding: 1rem;
+            border: 1px dashed var(--border-color);
+            overflow: auto;
+            position: relative;
+        }
+
+        svg { max-width: 100%; max-height: 600px; height: auto; display: block; }
+
+        .legend { display: flex; flex-wrap: wrap; gap: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-color); font-size: 0.78rem; }
+        .legend-item { display: flex; align-items: center; gap: 0.4rem; color: var(--text-secondary); }
+        .legend-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+        .dot-high { background-color: var(--accent-orange); box-shadow: 0 0 8px var(--accent-orange-glow); }
+        .dot-appliance { background-color: var(--accent-blue); box-shadow: 0 0 8px var(--accent-blue-glow); }
+        .dot-counter { background-color: var(--accent-green); box-shadow: 0 0 8px var(--accent-green-glow); }
+        .dot-floor { background-color: var(--accent-purple); box-shadow: 0 0 8px var(--accent-purple-glow); }
+        .dot-switch { background-color: #eab308; box-shadow: 0 0 8px rgba(234,179,8,0.3); }
+        .dot-cold { background-color: var(--accent-water); box-shadow: 0 0 8px var(--accent-water-glow); }
+        .dot-hot { background-color: var(--accent-hot); box-shadow: 0 0 8px var(--accent-hot-glow); }
+        .dot-drain { background-color: var(--accent-drain); box-shadow: 0 0 8px var(--accent-drain-glow); }
+        .dot-filter { background-color: #a3e635; box-shadow: 0 0 8px rgba(163,230,53,0.3); }
+
+        /* ─── DETAIL PANEL ─── */
+        .details-card { padding: 1.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
+
+        .panel-section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 2px solid var(--accent-blue);
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .panel-section-title.plumb-title { border-bottom-color: var(--accent-water); }
+
+        .device-info-box {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .device-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 0.8rem; }
+        .device-title h3 { font-size: 1.1rem; font-weight: 700; color: var(--accent-blue); }
+        .device-title h4 { font-size: 0.9rem; color: var(--text-secondary); font-weight: 500; margin-top: 0.2rem; }
+        .device-badge { font-size: 0.7rem; padding: 0.2rem 0.55rem; border-radius: 20px; font-weight: 700; text-transform: uppercase; }
+        .badge-high { background: var(--accent-orange-glow); color: var(--accent-orange); border: 1px solid var(--accent-orange); }
+        .badge-appliance { background: var(--accent-blue-glow); color: var(--accent-blue); border: 1px solid var(--accent-blue); }
+        .badge-counter { background: var(--accent-green-glow); color: var(--accent-green); border: 1px solid var(--accent-green); }
+        .badge-switch { background: rgba(234,179,8,0.1); color: #eab308; border: 1px solid #eab308; }
+        .badge-plumbing { background: var(--accent-water-glow); color: var(--accent-water); border: 1px solid var(--accent-water); }
+        .badge-drainage { background: var(--accent-drain-glow); color: var(--accent-drain); border: 1px solid var(--accent-drain); }
+        .badge-filter { background: rgba(163,230,53,0.15); color: #a3e635; border: 1px solid #a3e635; }
+
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; font-size: 0.82rem; }
+        .info-item { display: flex; flex-direction: column; gap: 0.2rem; }
+        .info-label { color: var(--text-secondary); font-weight: 500; }
+        .info-value { font-weight: 600; color: var(--text-primary); }
+
+        .device-notes {
+            background: rgba(249,115,22,0.05);
+            border-left: 3px solid var(--accent-orange);
+            padding: 0.75rem;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.82rem;
+            line-height: 1.5;
+        }
+
+        .device-notes.plumb-note {
+            background: rgba(34,211,238,0.05);
+            border-left-color: var(--accent-water);
+        }
+
+        [lang="ar"] .device-notes { border-left: none; border-right: 3px solid var(--accent-orange); border-radius: 8px 0 0 8px; }
+        [lang="ar"] .device-notes.plumb-note { border-right-color: var(--accent-water); }
+
+        .guidelines-box { font-size: 0.82rem; display: flex; flex-direction: column; gap: 0.8rem; }
+        .guideline-item { display: flex; gap: 0.6rem; line-height: 1.45; }
+        .guideline-item i { margin-top: 0.2rem; }
+
+        /* Interactive SVG elements */
+        .interactive-element { cursor: pointer; }
+        .interactive-element:hover .glow-ring { stroke-width: 8; opacity: 0.6; }
+        .interactive-element:hover .symbol-shape { fill: #ffffff; stroke-width: 3; }
+        .appliance-rect { fill: rgba(255,255,255,0.02); stroke: var(--border-color); stroke-width: 1.5; transition: all 0.3s; }
+        .appliance-rect:hover { fill: rgba(6,182,212,0.05); stroke: var(--accent-blue); }
+        .appliance-rect.selected { fill: rgba(6,182,212,0.1); stroke: var(--accent-blue); stroke-width: 2.5; }
+
+        /* ─── SPECS TABLE ─── */
+        .specs-section { padding: 1.5rem; margin: 0 1rem 2rem 1rem; }
+
+        .table-responsive { overflow-x: auto; margin-top: 1rem; }
+
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.82rem; }
+        [lang="ar"] table { text-align: right; }
+        th, td { padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border-color); }
+        th { background-color: rgba(255,255,255,0.02); font-weight: 700; color: var(--accent-blue); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; }
+        th.plumb-header { color: var(--accent-water); }
+        tr:hover td { background-color: rgba(255,255,255,0.01); }
+
+        /* ─── PRINT ─── */
+        @media print {
+            body { background: #fff !important; color: #000 !important; font-size: 10pt; }
+            .glass-panel { background: #fff !important; border: 1px solid #000 !important; box-shadow: none !important; backdrop-filter: none !important; border-radius: 0 !important; }
+            header, .view-selectors, .header-actions, .legend, .btn, .trade-slicer-container { display: none !important; }
+            .main-layout { display: block !important; }
+            .svg-container { background: #fff !important; border: 1px solid #000 !important; page-break-inside: avoid; }
+            svg { filter: none !important; }
+            text { fill: #000 !important; }
+            line, rect, path, circle { stroke: #000 !important; }
+            .glow-ring { display: none !important; }
+            .symbol-shape { fill: #fff !important; stroke: #000 !important; }
+            .device-info-box { border: 1px solid #000 !important; background: #fff !important; color: #000 !important; page-break-inside: avoid; margin-top: 2rem; }
+            .info-value { color: #000 !important; }
+            .device-notes { border: 1px solid #000 !important; background: #f9f9f9 !important; color: #000 !important; }
+            .specs-section { page-break-before: always; margin: 0 !important; padding: 0 !important; }
+            table, th, td { border: 1px solid #000 !important; color: #000 !important; }
+            th { background: #eaeaea !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="glass-panel">
+        <div class="header-title">
+            <h1 id="titleText">Kitchen Layout Blueprint</h1>
+            <p id="subtitleText">Interactive schematic — Electrical & Plumbing (450cm × 600cm)</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn" id="langToggle"><i class="fa-solid fa-language"></i> <span id="langBtnLabel">العربية</span></button>
+            <button class="btn" id="themeToggle"><i class="fa-solid fa-moon" id="themeIcon"></i> <span id="themeBtnLabel">Light Mode</span></button>
+            <button class="btn btn-primary" onclick="window.print()"><i class="fa-solid fa-print"></i> <span id="printBtnLabel">Print Layout</span></button>
+        </div>
+    </header>
+
+    <!-- Trade Category Slicer -->
+    <div class="trade-slicer-container glass-panel">
+        <span class="trade-slicer-label" id="slicerLabel">Select Trade Category:</span>
+        <div class="trade-toggle">
+            <button class="trade-btn active-elec" id="tradeElec" onclick="setTrade('electrical')">
+                <i class="fa-solid fa-bolt"></i>
+                <span id="tradeElecLabel">Electricity (كهرباء)</span>
+            </button>
+            <button class="trade-btn" id="tradePlumb" onclick="setTrade('plumbing')">
+                <i class="fa-solid fa-faucet-drip"></i>
+                <span id="tradePlumbLabel">Plumbing & Drainage (سباكة وصرف صحي)</span>
+            </button>
+        </div>
+        <span class="trade-divider" id="tradeHint">— Click to switch layer</span>
+    </div>
+
+    <!-- Main Layout Container -->
+    <div class="main-layout">
+
+        <!-- Left: Schematic Viewport -->
+        <div class="visualizer-card glass-panel">
+            <div class="view-selectors">
+                <button class="view-btn active" data-view="floor">
+                    <i class="fa-solid fa-layer-group"></i> <span class="v-label" data-en="Floor Plan (Top View)" data-ar="مخطط الأرضية (عرض علوي)">Floor Plan (Top View)</span>
+                </button>
+                <button class="view-btn" data-view="left">
+                    <i class="fa-solid fa-arrow-right"></i> <span class="v-label" data-en="Left Wall (Appliance Column)" data-ar="الجدار الأيسر (عمود الأجهزة)">Left Wall (Appliance Column)</span>
+                </button>
+                <button class="view-btn" data-view="top">
+                    <i class="fa-solid fa-arrow-down"></i> <span class="v-label" data-en="Top Wall (Sink & Dishwasher)" data-ar="الجدار العلوي (المجلى والجلاية)">Top Wall (Sink &amp; Dishwasher)</span>
+                </button>
+                <button class="view-btn" data-view="right">
+                    <i class="fa-solid fa-arrow-left"></i> <span class="v-label" data-en="Right Wall (Hob/Cooking)" data-ar="الجدار الأيمن (الغاز والطهي)">Right Wall (Hob/Cooking)</span>
+                </button>
+                <button class="view-btn" data-view="bottom">
+                    <i class="fa-solid fa-arrow-up"></i> <span class="v-label" data-en="Bottom Wall (Coffee Corner)" data-ar="الجدار السفلي (ركن القهوة)">Bottom Wall (Coffee Corner)</span>
+                </button>
+            </div>
+
+            <div class="svg-container" id="svgContainer"></div>
+
+            <!-- Dynamic Legend -->
+            <div class="legend" id="legendBox"></div>
+        </div>
+
+        <!-- Right: Detail Specifications Card -->
+        <div class="details-card glass-panel">
+            <div>
+                <h2 class="panel-section-title" id="specTitleEl">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span id="specHeader">Appliance Specifications</span>
+                </h2>
+                <p style="color:var(--text-secondary);font-size:0.82rem;margin-bottom:0.8rem;" id="clickPrompt">
+                    Click on any appliance or socket marker in the diagram to inspect details.
+                </p>
+
+                <!-- Dynamic Device Detail Box -->
+                <div class="device-info-box" id="detailBox">
+                    <div class="device-header">
+                        <div class="device-title">
+                            <h3 id="devNameEn">Select a Device</h3>
+                            <h4 id="devNameAr">اختر جهازاً لرؤية التفاصيل</h4>
+                        </div>
+                        <span class="device-badge badge-appliance" id="devType">System</span>
+                    </div>
+
+                    <!-- Electrical fields (default visible) -->
+                    <div id="elecFields">
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-label" data-en="Location (on wall)" data-ar="الموقع على الجدار">Location (on wall)</span>
+                                <span class="info-value" id="devLoc">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label" data-en="Mounting Height (FFL)" data-ar="ارتفاع التثبيت عن البلاط">Mounting Height (FFL)</span>
+                                <span class="info-value" id="devHeight" style="color:var(--accent-orange);font-size:1.05rem;">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label" data-en="Wire Cross-Section" data-ar="قطر السلك المقترح">Wire Cross-Section</span>
+                                <span class="info-value" id="devWire">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label" data-en="Breaker Size (MCB)" data-ar="سعة قاطع الأمان">Breaker Size (MCB)</span>
+                                <span class="info-value" id="devBreaker">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label" data-en="Power Load (Est.)" data-ar="الحمل الكهربائي">Power Load (Est.)</span>
+                                <span class="info-value" id="devLoad">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label" data-en="Socket Type" data-ar="نوع المقبس">Socket Type</span>
+                                <span class="info-value" id="devSocket">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Plumbing fields (hidden by default) -->
+                    <div id="plumbFields" style="display:none;">
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-label" data-en="Location (on wall)" data-ar="الموقع على الجدار">Location</span>
+                                <span class="info-value" id="plumbLoc">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label" data-en="Connection Height (FFL)" data-ar="ارتفاع التوصيل عن البلاط">Connection Height (FFL)</span>
+                                <span class="info-value" id="plumbHeight" style="color:var(--accent-water);font-size:1.05rem;">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label" data-en="Cold Water Supply" data-ar="توصيل المياه الباردة">Cold Water Supply</span>
+                                <span class="info-value" id="plumbCold">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label" data-en="Hot Water Supply" data-ar="توصيل المياه الساخنة">Hot Water Supply</span>
+                                <span class="info-value" id="plumbHot">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label" data-en="Drain / Waste Pipe" data-ar="أنبوب الصرف الصحي">Drain / Waste Pipe</span>
+                                <span class="info-value" id="plumbDrain">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label" data-en="Trap / Siphon" data-ar="سيفون الصرف">Trap / Siphon</span>
+                                <span class="info-value" id="plumbTrap">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="device-notes" id="devNotes">
+                        Select an element on the plan to view specific instructions and safety standards.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Safety Rules (changes based on trade) -->
+            <div>
+                <h2 class="panel-section-title" id="rulesTitle">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span id="rulesHeader">Critical Installation Rules</span>
+                </h2>
+                <div class="guidelines-box" id="guidelinesBox"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Specs Table -->
+    <div class="specs-section glass-panel">
+        <h2 class="panel-section-title" style="border-bottom-color: var(--accent-orange);" id="tableTitle">
+            <i class="fa-solid fa-list-check"></i>
+            <span id="tableHeader">Schedule Table</span>
+        </h2>
+        <div class="table-responsive">
+            <table id="scheduleTable">
+                <thead></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+    // ═══════════════════════════════════════════════════════════════
+    // DEVICE DATABASE — Electrical + Plumbing specs per appliance
+    // Scale: 450cm width × 600cm depth | SVG 900px × 1200px (2px = 1cm)
+    // ═══════════════════════════════════════════════════════════════
+    const devices = {
+        washer: {
+            id: "washer", nameEn: "Washing Machine", nameAr: "غسالة الملابس",
+            electrical: {
+                type: "Appliance", typeAr: "جهاز مخصص",
+                locEn: "Left Wall, 60-120cm from corner", locAr: "الجدار الأيسر، 60-120 سم من الزاوية",
+                heightEn: "45 cm FFL", heightAr: "45 سم عن البلاط",
+                wireEn: "3 × 2.5 mm² Copper", wireAr: "3 × 2.5 مم² نحاس",
+                breakerEn: "16A MCB (Dedicated Radial)", breakerAr: "قاطع 16 أمبير (خط منفصل)",
+                loadEn: "2,000W – 2,500W", loadAr: "2000 – 2500 واط",
+                socketEn: "13A/16A Single Socket IP44", socketAr: "مقبس مفرد 13/16 أمبير IP44",
+                notesEn: "Place socket inside the adjacent 60cm cabinet (not behind machine). Dedicated home-run circuit from DB required.",
+                notesAr: "المقبس داخل الخزانة المجاورة (ليس خلف الغسالة). خط مستقل مباشر من لوحة التوزيع."
+            },
+            plumbing: {
+                type: "Plumbing", typeAr: "سباكة",
+                locEn: "Left Wall, 60-120cm from corner", locAr: "الجدار الأيسر، 60-120 سم من الزاوية",
+                heightEn: "50-60 cm FFL (inlet valve)", heightAr: "50-60 سم عن البلاط (محبس التغذية)",
+                coldEn: "3/4\" Cold Water Angle Valve (behind machine or in cabinet)", coldAr: "محبس ماء بارد 3/4 بوصة (خلف الغسالة أو داخل الخزانة)",
+                hotEn: "Not Required", hotAr: "غير مطلوب",
+                drainEn: "2\" Standpipe / Drain Hose Outlet at 50-60cm FFL", drainAr: "أنبوب تصريف قائم 2 بوصة عند 50-60 سم",
+                trapEn: "Standpipe with built-in air gap (no P-trap needed)", trapAr: "أنبوب قائم مع فجوة هواء (لا يحتاج سيفون منفصل)",
+                notesEn: "CRITICAL: Standpipe must be 50-60cm high to prevent siphonage. Drain hose must form a U-bend before entering the standpipe. Cold water isolation valve must be accessible.",
+                notesAr: "هام: ارتفاع الأنبوب القائم يجب أن يكون 50-60 سم لمنع الاستنشاق العكسي. خرطوم التصريف يشكّل انحناء U قبل دخول الأنبوب. محبس العزل يجب أن يكون سهل الوصول."
+            }
+        },
+        oven: {
+            id: "oven", nameEn: "Built-in Oven", nameAr: "فرن كهربائي مدمج",
+            electrical: {
+                type: "High-Power", typeAr: "طاقة عالية",
+                locEn: "Left Wall, 120-180cm from corner (lower)", locAr: "الجدار الأيسر، 120-180 سم من الزاوية (السفلي)",
+                heightEn: "60 cm FFL (in appliance tower)", heightAr: "60 سم عن البلاط (عمود الخزائن)",
+                wireEn: "3 × 4.0 mm² Copper (Dedicated)", wireAr: "3 × 4.0 مم² نحاس (خط مستقل)",
+                breakerEn: "20A or 32A MCB", breakerAr: "قاطع 20 أو 32 أمبير",
+                loadEn: "3,000W – 4,500W", loadAr: "3000 – 4500 واط",
+                socketEn: "Cooker Outlet 16A Industrial", socketAr: "مخرج فرن 16 أمبير صناعي",
+                notesEn: "Dedicated circuit required. Isolator switch at 115cm FFL in adjacent cabinet space for safe isolation.",
+                notesAr: "خط منفصل إلزامي. مفتاح عزل على 115 سم في الخزانة المجاورة."
+            },
+            plumbing: { type: "N/A", typeAr: "لا ينطبق", locEn: "N/A", locAr: "لا ينطبق", heightEn: "N/A", heightAr: "لا ينطبق", coldEn: "Not Required", coldAr: "غير مطلوب", hotEn: "Not Required", hotAr: "غير مطلوب", drainEn: "Not Required", drainAr: "غير مطلوب", trapEn: "N/A", trapAr: "لا ينطبق", notesEn: "Oven has no plumbing connections.", notesAr: "الفرن لا يتطلب أي توصيلات سباكة." }
+        },
+        microwave: {
+            id: "microwave", nameEn: "Built-in Microwave", nameAr: "مايكرويف مدمج",
+            electrical: {
+                type: "Appliance", typeAr: "جهاز مخصص",
+                locEn: "Left Wall, 120-180cm from corner (upper)", locAr: "الجدار الأيسر، 120-180 سم من الزاوية (العلوي)",
+                heightEn: "120-130 cm FFL", heightAr: "120-130 سم عن البلاط",
+                wireEn: "3 × 2.5 mm² Copper", wireAr: "3 × 2.5 مم² نحاس",
+                breakerEn: "16A MCB", breakerAr: "قاطع 16 أمبير",
+                loadEn: "1,200W – 1,800W", loadAr: "1200 – 1800 واط",
+                socketEn: "13A Single Socket", socketAr: "مقبس مفرد 13 أمبير",
+                notesEn: "Socket concealed inside microwave housing cabinet or the cabinet directly above.", notesAr: "المقبس مخفي داخل خزانة المايكرويف أو الخزانة العلوية المباشرة."
+            },
+            plumbing: { type: "N/A", typeAr: "لا ينطبق", locEn: "N/A", locAr: "لا ينطبق", heightEn: "N/A", heightAr: "لا ينطبق", coldEn: "Not Required", coldAr: "غير مطلوب", hotEn: "Not Required", hotAr: "غير مطلوب", drainEn: "Not Required", drainAr: "غير مطلوب", trapEn: "N/A", trapAr: "لا ينطبق", notesEn: "Microwave has no plumbing connections.", notesAr: "المايكرويف لا يتطلب أي توصيلات سباكة." }
+        },
+        fridge: {
+            id: "fridge", nameEn: "Refrigerator (97cm)", nameAr: "ثلاجة (عرض 97 سم)",
+            electrical: {
+                type: "Appliance", typeAr: "جهاز مخصص",
+                locEn: "Left Wall, 180-277cm from corner", locAr: "الجدار الأيسر، 180-277 سم من الزاوية",
+                heightEn: "120 cm FFL (side offset)", heightAr: "120 سم (مجانباً من الأعلى)",
+                wireEn: "3 × 2.5 mm² Copper", wireAr: "3 × 2.5 مم² نحاس",
+                breakerEn: "10A/16A MCB (Separate recommended)", breakerAr: "قاطع 10/16 أمبير (يُفضل خط مستقل)",
+                loadEn: "300W – 800W", loadAr: "300 – 800 واط",
+                socketEn: "13A Single Socket", socketAr: "مقبس مفرد 13 أمبير",
+                notesEn: "Socket at 120cm (beside fridge) allows unplugging without moving the heavy 97cm appliance.", notesAr: "المقبس على 120 سم (بجانب الثلاجة) يتيح الفصل دون تحريك الثلاجة الثقيلة."
+            },
+            plumbing: {
+                type: "Plumbing", typeAr: "سباكة",
+                locEn: "Left Wall, 180-277cm from corner", locAr: "الجدار الأيسر، 180-277 سم من الزاوية",
+                heightEn: "30 cm FFL (water inlet at back of fridge)", heightAr: "30 سم عن البلاط (مدخل المياه خلف الثلاجة)",
+                coldEn: "1/4\" PE Tube from Filter #1 output — routed along top wall then down left wall in conduit", coldAr: "خرطوم بولي إيثيلين 1/4 بوصة من مخرج الفلتر #1 — يمر في قناة على الجدار العلوي ثم ينزل على الجدار الأيسر",
+                hotEn: "Not Required", hotAr: "غير مطلوب",
+                drainEn: "Not Required (fridge condensate drains internally)", drainAr: "غير مطلوب (ثلاجات الكولر المدمج لا تحتاج صرف خارجي)",
+                trapEn: "N/A", trapAr: "لا ينطبق",
+                notesEn: "FILTERED WATER LINE FROM FILTER #1: Run 1/4\" PE food-grade tube from the filter's output port → along top wall in a surface conduit → down the left wall behind cabinets → connect to fridge water inlet valve at back-bottom (30cm FFL). Use a dedicated shut-off ball valve at the filter output for easy servicing. Do NOT use copper for this run — use flexible PE or John Guest push-fit fittings.",
+                notesAr: "خط المياه المفلترة من الفلتر #1: يسحب خرطوم بولي إيثيلين 1/4 بوصة من مخرج الفلتر → يمر أفقياً على الجدار العلوي في قناة تمديدات → ينزل على الجدار الأيسر خلف الخزائن → يوصل بمدخل المياه للثلاجة من الخلف السفلي (30 سم). يركب محبس كروي 1/4 بوصة عند مخرج الفلتر لسهولة الصيانة. لا تستخدم نحاس لهذا الخط — استخدم خرطوم PE مرن أو وصلات John Guest."
+            }
+        },
+        sink: {
+            id: "sink", nameEn: "Double Sink (150cm)", nameAr: "حوض مجلى مزدوج (150 سم)",
+            electrical: {
+                type: "N/A", typeAr: "لا ينطبق",
+                locEn: "Top Wall, 143-293cm from left corner", locAr: "الجدار العلوي، 143-293 سم من الزاوية اليسرى",
+                heightEn: "N/A", heightAr: "لا ينطبق",
+                wireEn: "No electrical connection", wireAr: "لا يوجد توصيل كهربائي",
+                breakerEn: "N/A", breakerAr: "لا ينطبق",
+                loadEn: "N/A", loadAr: "لا ينطبق",
+                socketEn: "None (all nearby sockets must be 60cm+ away)", socketAr: "لا يوجد (جميع المقابس يجب أن تبعد +60 سم)",
+                notesEn: "Safety Zone: No electrical outlets within 60cm of the sink bowl edge. Dishwasher socket placed in adjacent cabinet only.", notesAr: "منطقة أمان: لا مقابس كهربائية ضمن 60 سم من حافة المجلى. مقبس الجلاية في الخزانة المجاورة فقط."
+            },
+            plumbing: {
+                type: "Plumbing", typeAr: "سباكة",
+                locEn: "Top Wall, 143-293cm from left corner", locAr: "الجدار العلوي، 143-293 سم من الزاوية اليسرى",
+                heightEn: "50-60 cm FFL (angle valves)", heightAr: "50-60 سم عن البلاط (محابس الزاوية)",
+                coldEn: "1/2\" Cold Water Angle Valve × 2 (one per basin)", coldAr: "محبس زاوية ماء بارد 1/2 بوصة × 2 (لكل حوض)",
+                hotEn: "1/2\" Hot Water Angle Valve × 2 (one per basin)", hotAr: "محبس زاوية ماء ساخن 1/2 بوصة × 2 (لكل حوض)",
+                drainEn: "2\" PVC Waste Pipe — dual basin connection to main 3\" stack", drainAr: "أنبوب بلاستيك تصريف 2 بوصة — توصيل الحوضين لمواسير الصرف الرئيسية 3 بوصة",
+                trapEn: "P-Trap under each basin (75mm water seal depth)", trapAr: "سيفون P تحت كل حوض (عمق ختم مائي 75 مم)",
+                notesEn: "Install shut-off angle valves (hot & cold) for each basin under the sink. Connect to nearest riser or wall supply line. All joints must be watertight — use PTFE tape on threaded connections.",
+                notesAr: "يُركَّب محبس عزل (ساخن وبارد) لكل حوض تحت المجلى. التوصيل من أقرب خط تغذية في الجدار. جميع الوصلات محكمة — استخدم شريط تيفلون على التوصيلات الملولبة."
+            }
+        },
+        water_filter: {
+            id: "water_filter", nameEn: "Under-Sink Water Filter", nameAr: "فلتر مياه تحت المجلى",
+            electrical: {
+                type: "Appliance", typeAr: "جهاز",
+                locEn: "Top Wall — inside sink cabinet (143-293cm zone)", locAr: "الجدار العلوي — داخل خزانة المجلى (143-293 سم)",
+                heightEn: "30-50 cm FFL (inside cabinet)", heightAr: "30-50 سم داخل الخزانة",
+                wireEn: "No electrical connection required (gravity fed)", wireAr: "لا يحتاج كهرباء (يعمل بالضغط الطبيعي)",
+                breakerEn: "N/A (unless UV sterilizer fitted — 13A socket)", breakerAr: "لا ينطبق (ما لم يكن مزوداً بمعقم UV — مقبس 13 أمبير)",
+                loadEn: "0W (Mechanical filter) / 15W (UV variant)", loadAr: "0 واط (فلتر ميكانيكي) / 15 واط (نوع UV)",
+                socketEn: "Optional 13A socket inside cabinet for UV sterilizer", socketAr: "مقبس 13 أمبير اختياري داخل الخزانة لمعقم UV",
+                notesEn: "Standard RO/inline filters require no power. If a UV sterilizer or booster pump is included, install a 13A socket inside the cabinet. Keep socket above potential drip line.", notesAr: "فلاتر RO العادية لا تحتاج كهرباء. إذا كان مع مضخة رفع أو معقم UV، نصب مقبس 13 أمبير داخل الخزانة فوق منسوب التقطير."
+            },
+            plumbing: {
+                type: "Filter", typeAr: "فلتر",
+                locEn: "Top Wall — inside sink cabinet (under double sink)", locAr: "الجدار العلوي — داخل خزانة المجلى (تحت المجلى المزدوج)",
+                heightEn: "30-50 cm FFL (filter canisters)", heightAr: "30-50 سم داخل الخزانة (عبوات الفلتر)",
+                coldEn: "1/4\" T-junction off the cold angle valve of the adjacent basin", coldAr: "وصلة T بحجم 1/4 بوصة من محبس الزاوية البارد للحوض المجاور",
+                hotEn: "Not Required", hotAr: "غير مطلوب",
+                drainEn: "1/4\" reject water line clamped to drain pipe above sink P-trap", drainAr: "خرطوم تصريف 1/4 بوصة مثبت بمشبك فوق سيفون المجلى",
+                trapEn: "Connect reject drain above existing P-trap with drain clamp saddle", trapAr: "توصيل صرف المياه المرفوضة فوق السيفون باستخدام مشبك السرج",
+                notesEn: "FILTER #1 (Under-Sink) — TWO OUTPUT LINES: LINE 1 → Fridge integrated cooler/ice maker: 1/4\" PE tube routed along top wall then down left wall to fridge (see Fridge device). LINE 2 (FILTER #2, separate unit) → 2nd Floor Cooler: second independent filter system installed beside Filter #1, output line runs up through wall riser to 2nd floor water cooler. INSTALLATION ORDER: (1) T-junction off cold angle valve → (2) Sediment pre-filter → (3) Carbon block → (4) RO membrane → (5) Post-carbon polish → (6) Output manifold splitting to: Tap on sink top + Line 1 (Fridge) + Line 2 (2nd Floor via Filter #2). Replace cartridges every 6-12 months.",
+                notesAr: "الفلتر #1 (تحت المجلى) — خطا مخرج: الخط ١ ← ثلاجة مع كولر/صانع ثلج مدمج: خرطوم 1/4 بوصة يمر على الجدار العلوي ثم ينزل على الجدار الأيسر للثلاجة (انظر جهاز الثلاجة). الخط ٢ (الفلتر #2 مستقل) ← كولر الطابق الثاني: منظومة فلتر ثانية مستقلة بجانب الفلتر #1، ومخرجها يرتفع عبر أنبوب رافع في الجدار للطابق الثاني. ترتيب التركيب: (1) وصلة T من محبس الماء البارد → (2) مرشح رواسب → (3) كربون كتلي → (4) غشاء RO → (5) كربون نهائي → (6) مشعب توزيع لـ: صنبور المجلى + خط 1 (الثلاجة) + خط 2 (الطابق الثاني عبر الفلتر #2). استبدل الخراطيش كل 6-12 شهراً."
+            }
+        },
+        fridge_cooler_line: {
+            id: "fridge_cooler_line", nameEn: "Filter Line 1 → Fridge Integrated Cooler", nameAr: "الخط ١ من الفلتر ← كولر الثلاجة المدمج",
+            electrical: {
+                type: "N/A", typeAr: "لا ينطبق",
+                locEn: "Route: Top Wall → Left Wall → Fridge back (180-277cm)", locAr: "المسار: الجدار العلوي → الجدار الأيسر → خلف الثلاجة (180-277 سم)",
+                heightEn: "N/A", heightAr: "لا ينطبق",
+                wireEn: "No electrical connection", wireAr: "لا يوجد توصيل كهربائي",
+                breakerEn: "N/A", breakerAr: "لا ينطبق",
+                loadEn: "N/A", loadAr: "لا ينطبق",
+                socketEn: "None required for pipe line", socketAr: "لا يوجد مقبس لخط الأنابيب",
+                notesEn: "Water pipe line only — no electrical connection for this route.", notesAr: "خط أنابيب مياه فقط — لا كهرباء لهذا الخط."
+            },
+            plumbing: {
+                type: "Filter Line", typeAr: "خط فلتر",
+                locEn: "From Filter #1 (under sink) → along Top Wall → down Left Wall → Fridge inlet (back bottom)", locAr: "من الفلتر #1 (تحت المجلى) → على الجدار العلوي → نزولاً على الجدار الأيسر → مدخل الثلاجة (خلف سفلي)",
+                heightEn: "30 cm FFL at fridge connection | 50cm at filter output", heightAr: "30 سم عند الثلاجة | 50 سم عند مخرج الفلتر",
+                coldEn: "1/4\" PE food-grade flexible tube — total run approx. 3.5–4.0m", coldAr: "خرطوم PE 1/4 بوصة صالح للغذاء — طول الخط تقريباً 3.5-4.0 متر",
+                hotEn: "Not Required", hotAr: "غير مطلوب",
+                drainEn: "Not Required", drainAr: "غير مطلوب",
+                trapEn: "N/A — shut-off ball valve at filter output port", trapAr: "لا ينطبق — محبس كروي عند مخرج الفلتر",
+                notesEn: "ROUTING: Filter #1 output → 1/4\" ball valve → PE tube enters surface mini-conduit at top of cabinet → runs horizontally along top wall inside wall cavity or surface conduit at 200cm height → turns corner at top-left → descends vertically behind appliance column cabinets → exits at 30cm FFL behind fridge → connects to fridge water inlet with push-fit John Guest coupling. IMPORTANT: No copper tube. Use flexible PE only. Secure tube every 30cm with P-clips. Flush line before connecting to fridge.",
+                notesAr: "مسار الخط: مخرج الفلتر #1 → محبس كروي 1/4 بوصة → خرطوم PE يدخل قناة صغيرة أعلى الخزانة → يسير أفقياً على الجدار العلوي داخل تجويف الجدار أو قناة سطحية على ارتفاع 200 سم → يستدير في الزاوية العلوية اليسرى → ينزل عمودياً خلف خزانة الأجهزة → يخرج على 30 سم خلف الثلاجة → يوصل بمدخل الثلاجة بوصلة ضغطية John Guest. مهم: لا تستخدم نحاساً. PE مرن فقط. ثبّت الخرطوم كل 30 سم بمشابك P. اغسل الخط قبل التوصيل بالثلاجة."
+            }
+        },
+        second_floor_cooler: {
+            id: "second_floor_cooler", nameEn: "Filter Line 2 → 2nd Floor Water Cooler", nameAr: "الخط ٢ من الفلتر #2 ← كولر الطابق الثاني",
+            electrical: {
+                type: "Appliance", typeAr: "جهاز",
+                locEn: "Filter #2 under sink → Wall riser → 2nd Floor", locAr: "الفلتر #2 تحت المجلى → أنبوب رافع في الجدار → الطابق الثاني",
+                heightEn: "2nd Floor (approx. 300-320cm above kitchen FFL)", heightAr: "الطابق الثاني (حوالي 300-320 سم فوق بلاط المطبخ)",
+                wireEn: "13A socket required at 2nd floor cooler location for pump/cooler", wireAr: "مقبس 13 أمبير مطلوب عند موقع الكولر في الطابق الثاني",
+                breakerEn: "16A MCB at 2nd floor distribution board", breakerAr: "قاطع 16 أمبير في لوحة الطابق الثاني",
+                loadEn: "300W – 600W (water cooler unit)", loadAr: "300 – 600 واط (وحدة الكولر)",
+                socketEn: "13A Single Socket at cooler location (2nd floor)", socketAr: "مقبس مفرد 13 أمبير عند موقع الكولر (الطابق الثاني)",
+                notesEn: "A separate 13A socket must be installed at the 2nd floor cooler location. Run a dedicated cable from the 2nd floor DB.", notesAr: "يجب تركيب مقبس 13 أمبير منفصل عند موقع الكولر في الطابق الثاني. يسحب خط مستقل من لوحة الطابق الثاني."
+            },
+            plumbing: {
+                type: "Filter Line", typeAr: "خط فلتر",
+                locEn: "From Filter #2 (under sink, beside Filter #1) → Wall riser pipe → 2nd Floor cooler", locAr: "من الفلتر #2 (تحت المجلى بجانب الفلتر #1) → أنبوب رافع في الجدار → كولر الطابق الثاني",
+                heightEn: "50cm at filter output | Riser through wall cavity | ~310cm at 2nd floor connection", heightAr: "50 سم عند مخرج الفلتر | رافع عبر تجويف الجدار | ~310 سم عند الطابق الثاني",
+                coldEn: "1/4\" PE food-grade tube from Filter #2 output — total run approx. 5–7m (kitchen to 2nd floor)", coldAr: "خرطوم PE 1/4 بوصة من مخرج الفلتر #2 — طول الخط تقريباً 5-7 متر (من المطبخ للطابق الثاني)",
+                hotEn: "Not Required", hotAr: "غير مطلوب",
+                drainEn: "1/4\" drain from 2nd floor cooler drip tray back down to nearest floor drain", drainAr: "خرطوم تصريف 1/4 بوصة من صينية كولر الطابق الثاني نزولاً لأقرب بلاعة أرضية",
+                trapEn: "Floor drain at 2nd floor cooler location recommended", trapAr: "يُنصح بوجود بلاعة أرضية عند موقع كولر الطابق الثاني",
+                notesEn: "FILTER #2 IS A SEPARATE INDEPENDENT SYSTEM installed beside Filter #1 under the sink with its own T-junction from the cold supply. ROUTING: Filter #2 output → 1/4\" ball valve → PE tube runs upward through a dedicated 20mm conduit sleeve in the wall cavity (core-drill through slab if needed) → exits at 2nd floor ceiling level → routes to 2nd floor cooler location. CRITICAL: The riser section through the slab MUST be inside a 20mm plastic conduit sleeve to allow tube replacement without breaking walls. Include a service loop (extra 30cm) at both ends. Fit a pressure reducer (3.5 bar max) before the cooler inlet if mains pressure exceeds 4 bar.",
+                notesAr: "الفلتر #2 منظومة مستقلة تماماً يُركَّب بجانب الفلتر #1 تحت المجلى مع وصلة T خاصة من خط الماء البارد. مسار الخط: مخرج الفلتر #2 → محبس كروي 1/4 بوصة → الخرطوم يرتفع عبر قميص بلاستيك 20مم داخل تجويف الجدار (أو حفر سلاب إن لزم) → يخرج عند سقف الطابق الثاني → يوصل لموقع الكولر. حرج جداً: قسم الرافع عبر السلاب يجب أن يكون داخل قميص بلاستيك 20مم ليتيح استبدال الخرطوم مستقبلاً دون كسر الجدران. اترك حلقة خدمة (30 سم إضافية) في الطرفين. ركّب مخفف ضغط (3.5 بار كحد أقصى) قبل مدخل الكولر إذا تجاوز ضغط الشبكة 4 بار."
+            }
+        },
+        dishwasher: {
+            id: "dishwasher", nameEn: "Dishwasher", nameAr: "جلاية صحون",
+            electrical: {
+                type: "Appliance", typeAr: "جهاز مخصص",
+                locEn: "Top Wall, 193-253cm from left corner (next to sink)", locAr: "الجدار العلوي، 193-253 سم من الزاوية اليسرى (بجانب المجلى)",
+                heightEn: "45 cm FFL (inside adjacent sink unit)", heightAr: "45 سم (داخل خزانة المجلى المجاورة)",
+                wireEn: "3 × 2.5 mm² Copper", wireAr: "3 × 2.5 مم² نحاس",
+                breakerEn: "16A MCB (Dedicated or ring)", breakerAr: "قاطع 16 أمبير (خط مستقل أو شبكة مطبخ)",
+                loadEn: "2,000W – 2,400W", loadAr: "2000 – 2400 واط",
+                socketEn: "13A Single Socket IP44 (inside sink cabinet)", socketAr: "مقبس مفرد 13 أمبير IP44 داخل خزانة المجلى",
+                notesEn: "CRITICAL: Do NOT place socket behind dishwasher. Place in adjacent sink cabinet (143-193cm zone) so dishwasher sits flush with cabinets.", notesAr: "هام جداً: لا تضع المقبس خلف الجلاية! ضعه في خزانة المجلى المجاورة ليستقر سطح الجلاية مساوياً لسطح الرخام."
+            },
+            plumbing: {
+                type: "Plumbing", typeAr: "سباكة",
+                locEn: "Top Wall, 193-253cm (connect inside adjacent sink cabinet)", locAr: "الجدار العلوي، 193-253 سم (التوصيل داخل خزانة المجلى المجاورة)",
+                heightEn: "50-60 cm FFL (supply valve)", heightAr: "50-60 سم عن البلاط (محبس التغذية)",
+                coldEn: "3/4\" Cold Water Inlet Hose (machine-supplied) via angle stop valve in sink cabinet", coldAr: "خرطوم دخول ماء بارد 3/4 بوصة (مع الجهاز) عبر محبس زاوية في خزانة المجلى",
+                hotEn: "Not Required (dishwasher heats its own water)", hotAr: "غير مطلوب (الجلاية تسخن المياه بنفسها)",
+                drainEn: "1.5\" (38mm) drain hose — connect to sink waste via dedicated Y-branch fitting above P-trap", drainAr: "خرطوم تصريف 1.5 بوصة (38مم) — يوصل لصرف المجلى عبر وصلة Y مخصصة فوق السيفون",
+                trapEn: "High-loop drain hose to prevent back-siphonage (min 60cm high loop before entering drain)", trapAr: "خرطوم التصريف يشكل حلقة عالية (60 سم على الأقل) قبل الدخول للصرف لمنع الاستنشاق العكسي",
+                notesEn: "Connect supply to a dedicated angle valve under the sink (not T-off). Drain hose must form a high-loop or use an air gap fitting to prevent dirty water siphoning back into dishwasher. Junction connection must be ABOVE the P-trap.",
+                notesAr: "المياه من محبس زاوية مستقل تحت المجلى (لا تشعب من الخرطوم). خرطوم التصريف يشكل حلقة عالية أو يستخدم فجوة هواء لمنع ارتداد مياه الصرف للجلاية. نقطة التوصيل يجب أن تكون فوق السيفون."
+            }
+        },
+        hob: {
+            id: "hob", nameEn: "Stove/Hob (Gas/Electric)", nameAr: "موقد الطهي / الغاز",
+            electrical: {
+                type: "High-Power / Appliance", typeAr: "طاقة عالية / مخصص",
+                locEn: "Right Wall, centered at 222cm from top corner", locAr: "الجدار الأيمن، عند 222 سم من الزاوية العليا",
+                heightEn: "60 cm FFL (under counter)", heightAr: "60 سم عن البلاط (تحت الرخام)",
+                wireEn: "3 × 2.5 mm² (Gas ignition) / 3 × 6.0 mm² (Electric)", wireAr: "3 × 2.5 مم² (إشعال غاز) / 3 × 6.0 مم² (كهربائي)",
+                breakerEn: "16A (Gas) / 32A-45A MCB (Electric Hob)", breakerAr: "16 أمبير (غاز) / 32-45 أمبير (كهربائي)",
+                loadEn: "100W (Gas) / 7,000W+ (Electric)", loadAr: "100 واط (إشعال) / 7000+ واط (كهربائي)",
+                socketEn: "13A Single (Gas) / 45A Cooker Outlet (Electric)", socketAr: "مقبس 13 أمبير (إشعال) / مخرج طباخ 45 أمبير (كهربائي)",
+                notesEn: "Gas hob: standard socket under counter for ignition. Electric induction: 6mm² wire to DB with isolator switch above counter at 115cm.", notesAr: "غاز: مقبس عادي تحت الرخام للإشعال. كهربائي: سلك 6 مم² مباشر للوحة مع مفتاح عازل فوق الرخام."
+            },
+            plumbing: { type: "N/A", typeAr: "لا ينطبق", locEn: "N/A", locAr: "لا ينطبق", heightEn: "N/A", heightAr: "لا ينطبق", coldEn: "Not Required", coldAr: "غير مطلوب", hotEn: "Not Required", hotAr: "غير مطلوب", drainEn: "Not Required", drainAr: "غير مطلوب", trapEn: "N/A", trapAr: "لا ينطبق", notesEn: "Hob has no plumbing connections. Gas connection is handled by licensed gas engineer.", notesAr: "الموقد لا يتطلب سباكة. توصيل الغاز يتم بواسطة مهندس غاز مرخص." }
+        },
+        hood: {
+            id: "hood", nameEn: "Extractor Hood", nameAr: "شفاط المطبخ",
+            electrical: {
+                type: "Appliance", typeAr: "جهاز مخصص",
+                locEn: "Right Wall, centered at 222cm from top corner (above hob)", locAr: "الجدار الأيمن، فوق الموقد مباشرة",
+                heightEn: "190-210 cm FFL", heightAr: "190-210 سم عن البلاط",
+                wireEn: "3 × 1.5 mm² or 2.5 mm² Copper", wireAr: "3 × 1.5 أو 2.5 مم² نحاس",
+                breakerEn: "10A or 16A MCB", breakerAr: "قاطع 10 أو 16 أمبير",
+                loadEn: "200W – 400W", loadAr: "200-400 واط",
+                socketEn: "13A Single Socket or FCU (inside chimney)", socketAr: "مقبس مفرد 13 أمبير أو FCU داخل المدخنة",
+                notesEn: "Socket positioned behind the decorative chimney cover, hidden from view. Must not obstruct exhaust duct.", notesAr: "المقبس خلف الغطاء المعدني للمدخنة مخفياً. يجب ألا يتقاطع مع مجرى هواء الشفط."
+            },
+            plumbing: { type: "N/A", typeAr: "لا ينطبق", locEn: "N/A", locAr: "لا ينطبق", heightEn: "N/A", heightAr: "لا ينطبق", coldEn: "Not Required", coldAr: "غير مطلوب", hotEn: "Not Required", hotAr: "غير مطلوب", drainEn: "Not Required", drainAr: "غير مطلوب", trapEn: "N/A", trapAr: "لا ينطبق", notesEn: "Hood has no plumbing connections.", notesAr: "الشفاط لا يتطلب أي توصيلات سباكة." }
+        },
+        coffeecorner: {
+            id: "coffeecorner", nameEn: "Coffee Corner (1.5m)", nameAr: "ركن القهوة (1.5 متر)",
+            electrical: {
+                type: "Countertop Sockets", typeAr: "مقابس سطح العمل",
+                locEn: "Bottom Wall, 300-450cm (beside entrance)", locAr: "الجدار السفلي، 300-450 سم (بجانب الباب)",
+                heightEn: "115 cm FFL", heightAr: "115 سم عن البلاط",
+                wireEn: "3 × 2.5 mm² Copper (Ring Circuit)", wireAr: "3 × 2.5 مم² نحاس (شبكة حلقية)",
+                breakerEn: "32A Ring MCB", breakerAr: "قاطع 32 أمبير للشبكة الحلقية",
+                loadEn: "3,000W Max (Coffee machine + kettle)", loadAr: "3000 واط كحد أقصى (قهوة + غلاية)",
+                socketEn: "2-3 Twin 13A British Standard Sockets", socketAr: "2-3 مقابس ثنائية 13 أمبير بريطاني",
+                notesEn: "High concurrent loads. Install at least 2 double sockets 40cm apart at 115cm height (25cm above counter).", notesAr: "حمل متزامن عالٍ. ركّب مقبسين ثنائيين متباعدين 40 سم على 115 سم (25 سم فوق الرخام)."
+            },
+            plumbing: { type: "N/A", typeAr: "لا ينطبق", locEn: "N/A", locAr: "لا ينطبق", heightEn: "N/A", heightAr: "لا ينطبق", coldEn: "Not Required", coldAr: "غير مطلوب", hotEn: "Not Required", hotAr: "غير مطلوب", drainEn: "Not Required", drainAr: "غير مطلوب", trapEn: "N/A", trapAr: "لا ينطبق", notesEn: "Coffee corner has no plumbing. Kettle and coffee machines are freestanding appliances.", notesAr: "ركن القهوة لا يتطلب سباكة. الغلاية وآلة القهوة أجهزة حرة." }
+        },
+        diningtable: {
+            id: "diningtable", nameEn: "Dining Table / Island", nameAr: "طاولة طعام / جزيرة المطبخ",
+            electrical: {
+                type: "Floor Socket", typeAr: "مقبس أرضي",
+                locEn: "Center of Kitchen (Island zone)", locAr: "وسط المطبخ (منطقة الجزيرة)",
+                heightEn: "0 cm (Floor Box) or integrated", heightAr: "0 سم (علبة أرضية غاطسة)",
+                wireEn: "3 × 2.5 mm² Copper", wireAr: "3 × 2.5 مم² نحاس",
+                breakerEn: "16A MCB", breakerAr: "قاطع 16 أمبير",
+                loadEn: "1,500W Max", loadAr: "1500 واط كحد أقصى",
+                socketEn: "13A Pop-up / Floor Socket with spring lid", socketAr: "مخرج منبثق 13 أمبير أو علبة أرضية بغطاء زنبركي",
+                notesEn: "Install floor box during concrete slab work — impossible to retrofit. Supply cable in conduit under slab.", notesAr: "يُركَّب أثناء أعمال الخرسانة — يستحيل تركيبه لاحقاً. الكابل في مواسير بلاستيكية تحت البلاطة."
+            },
+            plumbing: { type: "N/A", typeAr: "لا ينطبق", locEn: "N/A", locAr: "لا ينطبق", heightEn: "N/A", heightAr: "لا ينطبق", coldEn: "Not Required", coldAr: "غير مطلوب", hotEn: "Not Required", hotAr: "غير مطلوب", drainEn: "Not Required", drainAr: "غير مطلوب", trapEn: "N/A", trapAر: "لا ينطبق", notesEn: "Dining table area has no plumbing connections.", notesAr: "منطقة طاولة الطعام لا تتطلب أي توصيلات سباكة." }
+        },
+        door_switches: {
+            id: "door_switches", nameEn: "Main Light Switches", nameAr: "مفاتيح الإنارة الرئيسية",
+            electrical: {
+                type: "Switch", typeAr: "مفتاح تحكم",
+                locEn: "Bottom Wall, beside door handle (X=110cm)", locAr: "الجدار السفلي، بجانب مقبض الباب",
+                heightEn: "100 cm FFL", heightAr: "100 سم عن البلاط",
+                wireEn: "3 × 1.5 mm² Copper", wireAr: "3 × 1.5 مم² نحاس",
+                breakerEn: "10A Lighting MCB", breakerAr: "قاطع إنارة 10 أمبير",
+                loadEn: "500W (LED ceiling & under-cabinet)", loadAr: "500 واط (ليد سقفي وديكوري)",
+                socketEn: "2 or 3-Gang light switch panel", socketAr: "لوحة مفاتيح ثنائية أو ثلاثية",
+                notesEn: "Positioned on lock-side of entrance door at 100cm. Controls ceiling spotlights, under-cabinet lighting, and pendant light above dining table.", notesAr: "على جهة المقبض عند 100 سم. تتحكم في السبوت السقفي والإنارة الديكورية وثريا طاولة الطعام."
+            },
+            plumbing: { type: "N/A", typeAr: "لا ينطبق", locEn: "N/A", locAr: "لا ينطبق", heightEn: "N/A", heightAr: "لا ينطبق", coldEn: "Not Required", coldAr: "غير مطلوب", hotEn: "Not Required", hotAr: "غير مطلوب", drainEn: "Not Required", drainAr: "غير مطلوب", trapEn: "N/A", trapAr: "لا ينطبق", notesEn: "Switches have no plumbing connections.", notesAr: "المفاتيح لا تتطلب أي توصيلات سباكة." }
+        }
+    };
+
+    // ═══════════════════════════════════════════════════════════
+    // STATE
+    // ═══════════════════════════════════════════════════════════
+    let currentLang = 'en';
+    let currentTrade = 'electrical'; // 'electrical' | 'plumbing'
+
+    // ═══════════════════════════════════════════════════════════
+    // TRANSLATIONS
+    // ═══════════════════════════════════════════════════════════
+    const translations = {
+        en: {
+            title: "Kitchen Layout Blueprint",
+            subtitle: "Interactive Electrical & Plumbing Schematic (450cm × 600cm)",
+            clickPrompt: "Click on any appliance or symbol in the diagram to inspect details.",
+            specHeader: "Appliance Specifications",
+            langToggle: "العربية",
+            lightTheme: "Light Theme",
+            darkTheme: "Dark Theme",
+            slicerLabel: "Select Trade Category:",
+            tradeElec: "Electricity (كهرباء)",
+            tradePlumb: "Plumbing & Drainage (سباكة وصرف صحي)",
+            tradeHint: "— Click to switch layer",
+            // Table columns - electrical
+            colDevice: "Device / Point",
+            colLocation: "Wall & Position",
+            colHeight: "Mounting Height",
+            colWire: "Cable",
+            colBreaker: "Breaker (MCB)",
+            colLoad: "Power Load",
+            colSocket: "Socket Type",
+            // Table columns - plumbing
+            colPlumbLoc: "Wall & Position",
+            colPlumbHeight: "Connection Height",
+            colCold: "Cold Water Supply",
+            colHot: "Hot Water Supply",
+            colDrain: "Drain / Waste",
+            colTrap: "Trap / Siphon",
+            // Table titles
+            elecTableHeader: "Electrical Schedule Table",
+            plumbTableHeader: "Plumbing & Drainage Schedule Table",
+            rulesHeader: "Critical Installation Rules",
+            // SVG Labels
+            cornerText: "Corner",
+            doorText: "Entrance Door",
+            coffeeText: "Coffee Corner (1.5m)",
+            sinkText: "Double Sink",
+            filterText: "Water Filter",
+            dishwasherText: "Dishwasher",
+            fridgeText: "Refrigerator (97cm)",
+            stoveText: "Gas Hob/Stove",
+            hoodText: "Hood",
+            washerText: "Washer",
+            cabinetText: "60cm Cabinet",
+            ovenText: "Oven/Microwave Stack",
+            diningText: "Dining Table (Island)",
+            dimensionLabels: {
+                hTotal: "Total Width: 450 cm",
+                vTotal: "Total Depth: 600 cm"
+            }
+        },
+        ar: {
+            title: "مخطط المطبخ الشامل - كهرباء وسباكة",
+            subtitle: "مخطط تفاعلي للكهرباء والسباكة وجميع المواصفات الفنية (450 سم × 600 سم)",
+            clickPrompt: "انقر على أي جهاز أو رمز في الرسم البياني للتعرف على التفاصيل وقواعد التركيب.",
+            specHeader: "المواصفات الفنية للجهاز",
+            langToggle: "English",
+            lightTheme: "المظهر الفاتح",
+            darkTheme: "المظهر الداكن",
+            slicerLabel: "اختر تصنيف البند:",
+            tradeElec: "الكهرباء",
+            tradePlumb: "السباكة والصرف الصحي",
+            tradeHint: "— انقر للتبديل",
+            colDevice: "الجهاز / النقطة",
+            colLocation: "الموقع على الجدار",
+            colHeight: "ارتفاع التثبيت",
+            colWire: "الكابل",
+            colBreaker: "قاطع الأمان",
+            colLoad: "الحمل الكهربائي",
+            colSocket: "نوع المقبس",
+            colPlumbLoc: "الموقع على الجدار",
+            colPlumbHeight: "ارتفاع التوصيل",
+            colCold: "توصيل المياه الباردة",
+            colHot: "توصيل المياه الساخنة",
+            colDrain: "أنبوب الصرف الصحي",
+            colTrap: "سيفون الصرف",
+            elecTableHeader: "جدول مواصفات نقاط الكهرباء",
+            plumbTableHeader: "جدول مواصفات السباكة والصرف الصحي",
+            rulesHeader: "قواعد التركيب الحرجة",
+            cornerText: "زاوية",
+            doorText: "باب المطبخ",
+            coffeeText: "ركن القهوة (متر ونصف)",
+            sinkText: "مجلى مزدوج",
+            filterText: "فلتر مياه",
+            dishwasherText: "جلاية صحون",
+            fridgeText: "ثلاجة (97 سم)",
+            stoveText: "موقد الغاز",
+            hoodText: "الشفاط",
+            washerText: "غسالة ملابس",
+            cabinetText: "خزانة 60 سم",
+            ovenText: "فرن ومايكرويف",
+            diningText: "طاولة الطعام / الجزيرة",
+            dimensionLabels: {
+                hTotal: "العرض الإجمالي: 450 سم",
+                vTotal: "العمق الإجمالي: 600 سم"
+            }
+        }
+    };
+
+    // ═══════════════════════════════════════════════════════════
+    // INIT
+    // ═══════════════════════════════════════════════════════════
+    document.addEventListener("DOMContentLoaded", () => {
+        renderSVG("floor");
+        renderLegend();
+        updateApplianceDetails("washer");
+        renderSpecsTable();
+        renderGuidelines();
+
+        document.getElementById("langToggle").addEventListener("click", () => {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            document.body.setAttribute('lang', currentLang);
+            applyTranslations();
+            const view = document.querySelector(".view-btn.active").getAttribute("data-view");
+            renderSVG(view);
+            renderSpecsTable();
+            renderLegend();
+            renderGuidelines();
+            const activeId = document.querySelector(".appliance-rect.selected")?.getAttribute("data-id") || "washer";
+            updateApplianceDetails(activeId);
+        });
+
+        document.getElementById("themeToggle").addEventListener("click", () => {
+            document.body.classList.toggle("light-theme");
+            const isLight = document.body.classList.contains("light-theme");
+            document.getElementById("themeIcon").className = isLight ? "fa-solid fa-sun" : "fa-solid fa-moon";
+            document.getElementById("themeBtnLabel").innerText = isLight ? "Dark Mode" : "Light Mode";
+        });
+
+        document.querySelectorAll(".view-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".view-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                renderSVG(btn.getAttribute("data-view"));
+            });
+        });
+    });
+
+    // ═══════════════════════════════════════════════════════════
+    // TRADE TOGGLE
+    // ═══════════════════════════════════════════════════════════
+    function setTrade(trade) {
+        currentTrade = trade;
+        const elecBtn = document.getElementById("tradeElec");
+        const plumbBtn = document.getElementById("tradePlumb");
+        elecBtn.className = "trade-btn" + (trade === 'electrical' ? " active-elec" : "");
+        plumbBtn.className = "trade-btn" + (trade === 'plumbing' ? " active-plumb" : "");
+
+        // Toggle spec fields visibility
+        document.getElementById("elecFields").style.display = trade === 'electrical' ? '' : 'none';
+        document.getElementById("plumbFields").style.display = trade === 'plumbing' ? '' : 'none';
+        document.getElementById("devNotes").className = trade === 'plumbing' ? 'device-notes plumb-note' : 'device-notes';
+
+        // Update panel title style
+        document.getElementById("specTitleEl").className = "panel-section-title" + (trade === 'plumbing' ? " plumb-title" : "");
+
+        // Re-render SVG, table, legend and refresh detail panel
+        const view = document.querySelector(".view-btn.active").getAttribute("data-view");
+        renderSVG(view);
+        renderLegend();
+        renderSpecsTable();
+        renderGuidelines();
+        const activeId = document.querySelector(".appliance-rect.selected")?.getAttribute("data-id") || "washer";
+        updateApplianceDetails(activeId);
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // APPLY TRANSLATIONS
+    // ═══════════════════════════════════════════════════════════
+    function applyTranslations() {
+        const tr = translations[currentLang];
+        document.getElementById("titleText").innerText = tr.title;
+        document.getElementById("subtitleText").innerText = tr.subtitle;
+        document.getElementById("clickPrompt").innerText = tr.clickPrompt;
+        document.getElementById("specHeader").innerText = tr.specHeader;
+        document.getElementById("langBtnLabel").innerText = tr.langToggle;
+        document.getElementById("slicerLabel").innerText = tr.slicerLabel;
+        document.getElementById("tradeElecLabel").innerText = tr.tradeElec;
+        document.getElementById("tradePlumbLabel").innerText = tr.tradePlumb;
+        document.getElementById("tradeHint").innerText = tr.tradeHint;
+        document.querySelectorAll('[data-en]').forEach(el => {
+            el.innerText = currentLang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-ar');
+        });
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // UPDATE DETAIL PANEL
+    // ═══════════════════════════════════════════════════════════
+    function updateApplianceDetails(id) {
+        const dev = devices[id];
+        if (!dev) return;
+        const L = currentLang;
+        const spec = currentTrade === 'electrical' ? dev.electrical : dev.plumbing;
+
+        document.getElementById("devNameEn").innerText = dev.nameEn;
+        document.getElementById("devNameAr").innerText = dev.nameAr;
+        document.getElementById("devType").innerText = L === 'en' ? spec.type : spec.typeAr;
+        const badgeClass = spec.type.toLowerCase().replace(/[\s\/]+/g, '').replace('plumbing','plumbing').replace('filter','filter').replace('n/a','appliance');
+        document.getElementById("devType").className = `device-badge badge-${
+            spec.type === 'N/A' ? 'appliance' :
+            spec.type.includes('Filter') ? 'filter' :
+            spec.type.includes('Plumbing') || spec.type.includes('Drainage') ? 'plumbing' :
+            spec.type.includes('High') ? 'high' :
+            spec.type.includes('Counter') ? 'counter' :
+            spec.type.includes('Switch') ? 'switch' :
+            'appliance'
+        }`;
+
+        if (currentTrade === 'electrical') {
+            document.getElementById("devLoc").innerText = L === 'en' ? spec.locEn : spec.locAr;
+            document.getElementById("devHeight").innerText = L === 'en' ? spec.heightEn : spec.heightAr;
+            document.getElementById("devWire").innerText = L === 'en' ? spec.wireEn : spec.wireAr;
+            document.getElementById("devBreaker").innerText = L === 'en' ? spec.breakerEn : spec.breakerAr;
+            document.getElementById("devLoad").innerText = L === 'en' ? spec.loadEn : spec.loadAr;
+            document.getElementById("devSocket").innerText = L === 'en' ? spec.socketEn : spec.socketAr;
+        } else {
+            document.getElementById("plumbLoc").innerText = L === 'en' ? spec.locEn : spec.locAr;
+            document.getElementById("plumbHeight").innerText = L === 'en' ? spec.heightEn : spec.heightAr;
+            document.getElementById("plumbCold").innerText = L === 'en' ? spec.coldEn : spec.coldAr;
+            document.getElementById("plumbHot").innerText = L === 'en' ? spec.hotEn : spec.hotAr;
+            document.getElementById("plumbDrain").innerText = L === 'en' ? spec.drainEn : spec.drainAr;
+            document.getElementById("plumbTrap").innerText = L === 'en' ? spec.trapEn : spec.trapAr;
+        }
+
+        document.getElementById("devNotes").innerText = L === 'en' ? spec.notesEn : spec.notesAr;
+
+        // Highlight selected appliance in SVG
+        document.querySelectorAll(".appliance-rect").forEach(rect => {
+            rect.classList.remove("selected");
+            if (rect.getAttribute("data-id") === id) rect.classList.add("selected");
+        });
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // LEGEND
+    // ═══════════════════════════════════════════════════════════
+    function renderLegend() {
+        const L = currentLang;
+        const box = document.getElementById("legendBox");
+        let html = '';
+        if (currentTrade === 'electrical') {
+            html = `
+                <div class="legend-item"><span class="legend-dot dot-high"></span><span>${L==='en'?'High-Power Socket (Oven/Hob)':'مقبس طاقة عالية (فرن/غاز)'}</span></div>
+                <div class="legend-item"><span class="legend-dot dot-appliance"></span><span>${L==='en'?'Dedicated Appliance Socket':'مقبس جهاز مخصص'}</span></div>
+                <div class="legend-item"><span class="legend-dot dot-counter"></span><span>${L==='en'?'Countertop Sockets (Coffee Corner)':'مقابس سطح العمل (ركن القهوة)'}</span></div>
+                <div class="legend-item"><span class="legend-dot dot-floor"></span><span>${L==='en'?'Floor Box / Island Socket':'مخرج أرضي / جزيرة'}</span></div>
+                <div class="legend-item"><span class="legend-dot dot-switch"></span><span>${L==='en'?'Light Switches (100cm Height)':'مفاتيح إنارة (100 سم)'}</span></div>
+            `;
+        } else {
+            html = `
+                <div class="legend-item"><span class="legend-dot dot-cold"></span><span>${L==='en'?'Cold Water Supply Valve':'محبس مياه باردة'}</span></div>
+                <div class="legend-item"><span class="legend-dot dot-hot"></span><span>${L==='en'?'Hot Water Supply Valve':'محبس مياه ساخنة'}</span></div>
+                <div class="legend-item"><span class="legend-dot dot-drain"></span><span>${L==='en'?'Drain / Waste Pipe':'أنبوب صرف صحي'}</span></div>
+                <div class="legend-item"><span class="legend-dot dot-filter"></span><span>${L==='en'?'Water Filter (Under Sink)':'فلتر مياه (تحت المجلى)'}</span></div>
+                <div class="legend-item"><span class="legend-dot dot-appliance"></span><span>${L==='en'?'Appliance Water Connection':'توصيل مياه جهاز'}</span></div>
+            `;
+        }
+        box.innerHTML = html;
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // GUIDELINES
+    // ═══════════════════════════════════════════════════════════
+    function renderGuidelines() {
+        const L = currentLang;
+        const box = document.getElementById("guidelinesBox");
+        document.getElementById("rulesHeader").innerText = L==='en' ? 'Critical Installation Rules' : 'قواعد التركيب الحرجة';
+        let html = '';
+        if (currentTrade === 'electrical') {
+            html = `
+                <div class="guideline-item"><i class="fa-solid fa-water" style="color:var(--accent-blue)"></i><div>
+                    <strong>${L==='en'?'Water Safe Distance:':'المسافة الآمنة من المياه:'}</strong>
+                    <p>${L==='en'?'All outlets must be ≥ 60cm from sink edge and water pipes.':'جميع المقابس يجب أن تبعد ≥60 سم من حافة المجلى وأنابيب المياه.'}</p>
+                </div></div>
+                <div class="guideline-item"><i class="fa-solid fa-ban" style="color:var(--danger)"></i><div>
+                    <strong>${L==='en'?'No Outlet Behind Dishwasher:':'يمنع مقبس خلف الجلاية:'}</strong>
+                    <p>${L==='en'?'Dishwasher socket inside adjacent sink cabinet only. Dishwasher must sit flush.':'مقبس الجلاية داخل خزانة المجلى المجاورة فقط. الجلاية تتساوى مع الخزائن.'}</p>
+                </div></div>
+                <div class="guideline-item"><i class="fa-solid fa-plug" style="color:var(--accent-orange)"></i><div>
+                    <strong>${L==='en'?'Heavy Appliance Dedicated Circuits:':'خطوط مستقلة للأجهزة الثقيلة:'}</strong>
+                    <p>${L==='en'?'Washer, oven, and hob each require a separate cable run from the Distribution Board (DB).':'الغسالة، الفرن، والموقد الكهربائي — كل منها بخط مستقل مباشر من لوحة التوزيع.'}</p>
+                </div></div>
+            `;
+        } else {
+            html = `
+                <div class="guideline-item"><i class="fa-solid fa-droplet" style="color:var(--accent-water)"></i><div>
+                    <strong>${L==='en'?'Isolation Valves Required:':'محابس العزل إلزامية:'}</strong>
+                    <p>${L==='en'?'Every appliance (washer, dishwasher, sink, filter) must have its own accessible shut-off angle valve.':'كل جهاز (غسالة، جلاية، مجلى، فلتر) يجب أن يملك محبس عزل مستقل سهل الوصول إليه.'}</p>
+                </div></div>
+                <div class="guideline-item"><i class="fa-solid fa-arrow-down" style="color:var(--accent-drain)"></i><div>
+                    <strong>${L==='en'?'Drain Slope Mandatory:':'ميل أنابيب الصرف إلزامي:'}</strong>
+                    <p>${L==='en'?'All waste pipes must slope ≥ 1:40 (2.5cm per meter) continuously downward toward the main stack. No flat sections.':'جميع أنابيب التصريف يجب أن تميل ≥ 1:40 (2.5 سم لكل متر) نحو الشبكة الرئيسية. لا توجد أقسام أفقية مستوية.'}</p>
+                </div></div>
+                <div class="guideline-item"><i class="fa-solid fa-filter" style="color:#a3e635"></i><div>
+                    <strong>${L==='en'?'Filter Drain Above P-Trap:':'صرف الفلتر فوق السيفون:'}</strong>
+                    <p>${L==='en'?'Water filter reject drain must clamp ABOVE the P-trap. Never below, to prevent sewer gas entry.':'خرطوم صرف الفلتر يتوصل فوق سيفون P. لا يجوز أسفله أبداً لمنع دخول غازات الصرف.'}</p>
+                </div></div>
+                <div class="guideline-item"><i class="fa-solid fa-arrows-up-down" style="color:var(--accent-hot)"></i><div>
+                    <strong>${L==='en'?'Washer Standpipe Height:':'ارتفاع أنبوب غسالة الملابس:'}</strong>
+                    <p>${L==='en'?'Washing machine standpipe must be 50-60cm high. Too short causes siphonage; too high causes overflow.':'الأنبوب القائم للغسالة يجب أن يكون 50-60 سم. أقل من ذلك يُسبب الشفط العكسي، وأكثر يُسبب الفيضان.'}</p>
+                </div></div>
+            `;
+        }
+        box.innerHTML = html;
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // SPECS TABLE
+    // ═══════════════════════════════════════════════════════════
+    function renderSpecsTable() {
+        const tr = translations[currentLang];
+        const L = currentLang;
+        document.getElementById("tableHeader").innerText = currentTrade === 'electrical' ? tr.elecTableHeader : tr.plumbTableHeader;
+
+        let header = '';
+        let tbody = '';
+
+        if (currentTrade === 'electrical') {
+            header = `<tr>
+                <th>${tr.colDevice}</th><th>${tr.colLocation}</th><th>${tr.colHeight}</th>
+                <th>${tr.colWire}</th><th>${tr.colBreaker}</th><th>${tr.colLoad}</th><th>${tr.colSocket}</th>
+            </tr>`;
+            Object.values(devices).forEach(dev => {
+                const s = dev.electrical;
+                tbody += `<tr style="cursor:pointer" onclick="updateApplianceDetails('${dev.id}')">
+                    <td><strong>${L==='en'?dev.nameEn:dev.nameAr}</strong></td>
+                    <td>${L==='en'?s.locEn:s.locAr}</td>
+                    <td style="color:var(--accent-orange);font-weight:700;">${L==='en'?s.heightEn:s.heightAr}</td>
+                    <td>${L==='en'?s.wireEn:s.wireAr}</td>
+                    <td>${L==='en'?s.breakerEn:s.breakerAr}</td>
+                    <td>${L==='en'?s.loadEn:s.loadAr}</td>
+                    <td>${L==='en'?s.socketEn:s.socketAr}</td>
+                </tr>`;
+            });
+        } else {
+            header = `<tr>
+                <th>${tr.colDevice}</th><th class="plumb-header">${tr.colPlumbLoc}</th><th class="plumb-header">${tr.colPlumbHeight}</th>
+                <th class="plumb-header">${tr.colCold}</th><th class="plumb-header">${tr.colHot}</th>
+                <th class="plumb-header">${tr.colDrain}</th><th class="plumb-header">${tr.colTrap}</th>
+            </tr>`;
+            // Only show devices that have plumbing
+            const plumbDevices = ['washer', 'sink', 'water_filter', 'dishwasher', 'fridge'];
+            plumbDevices.forEach(id => {
+                const dev = devices[id];
+                const s = dev.plumbing;
+                tbody += `<tr style="cursor:pointer" onclick="updateApplianceDetails('${dev.id}')">
+                    <td><strong>${L==='en'?dev.nameEn:dev.nameAr}</strong></td>
+                    <td>${L==='en'?s.locEn:s.locAr}</td>
+                    <td style="color:var(--accent-water);font-weight:700;">${L==='en'?s.heightEn:s.heightAr}</td>
+                    <td style="color:var(--accent-water);">${L==='en'?s.coldEn:s.coldAr}</td>
+                    <td style="color:var(--accent-hot);">${L==='en'?s.hotEn:s.hotAr}</td>
+                    <td style="color:var(--accent-drain);">${L==='en'?s.drainEn:s.drainAr}</td>
+                    <td>${L==='en'?s.trapEn:s.trapAr}</td>
+                </tr>`;
+            });
+        }
+        document.querySelector("#scheduleTable thead").innerHTML = header;
+        document.querySelector("#scheduleTable tbody").innerHTML = tbody;
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // SVG RENDERING
+    // ═══════════════════════════════════════════════════════════
+    function renderSVG(view) {
+        const container = document.getElementById("svgContainer");
+        const tr = translations[currentLang];
+        const dl = tr.dimensionLabels;
+        const isPl = currentTrade === 'plumbing';
+        let svgContent = "";
+
+        // Color palette
+        const cold = "var(--accent-water)";
+        const coldGlow = "var(--accent-water-glow)";
+        const hot = "var(--accent-hot)";
+        const hotGlow = "var(--accent-hot-glow)";
+        const drain = "var(--accent-drain)";
+        const drainGlow = "var(--accent-drain-glow)";
+        const filterColor = "#a3e635";
+        const filterGlow = "rgba(163,230,53,0.25)";
+        const elecBlue = "var(--accent-blue)";
+        const elecBlueG = "var(--accent-blue-glow)";
+        const elecOrange = "var(--accent-orange)";
+        const elecOrangeG = "var(--accent-orange-glow)";
+        const elecGreen = "var(--accent-green)";
+        const elecGreenG = "var(--accent-green-glow)";
+        const elecPurple = "var(--accent-purple)";
+        const elecPurpleG = "var(--accent-purple-glow)";
+
+        // Helper: draw a standard electrical socket symbol
+        const elecSocket = (cx, cy, color, glow, id) => `
+            <g class="interactive-element" onclick="updateApplianceDetails('${id}')">
+                <circle cx="${cx}" cy="${cy}" r="16" fill="${glow}" stroke="${color}" stroke-width="2" class="glow-ring"/>
+                <circle cx="${cx}" cy="${cy}" r="7" fill="none" stroke="var(--text-primary)" stroke-width="1.5" class="symbol-shape"/>
+                <line x1="${cx-7}" y1="${cy}" x2="${cx+7}" y2="${cy}" stroke="var(--text-primary)" stroke-width="1.5"/>
+                <line x1="${cx}" y1="${cy-7}" x2="${cx}" y2="${cy+7}" stroke="var(--text-primary)" stroke-width="1.5"/>
+            </g>`;
+
+        // Helper: draw a plumbing cold water valve symbol (filled circle with 'C')
+        const coldValve = (cx, cy, id) => `
+            <g class="interactive-element" onclick="updateApplianceDetails('${id}')">
+                <circle cx="${cx}" cy="${cy}" r="16" fill="${coldGlow}" stroke="${cold}" stroke-width="2" class="glow-ring"/>
+                <circle cx="${cx}" cy="${cy}" r="8" fill="${cold}" opacity="0.4" class="symbol-shape"/>
+                <text x="${cx}" y="${cy+4}" fill="${cold}" font-size="10" font-weight="700" text-anchor="middle" font-family="var(--font-en)">C</text>
+            </g>`;
+
+        // Helper: draw a plumbing hot water valve (red)
+        const hotValve = (cx, cy, id) => `
+            <g class="interactive-element" onclick="updateApplianceDetails('${id}')">
+                <circle cx="${cx}" cy="${cy}" r="16" fill="${hotGlow}" stroke="${hot}" stroke-width="2" class="glow-ring"/>
+                <circle cx="${cx}" cy="${cy}" r="8" fill="${hot}" opacity="0.4" class="symbol-shape"/>
+                <text x="${cx}" y="${cy+4}" fill="${hot}" font-size="10" font-weight="700" text-anchor="middle" font-family="var(--font-en)">H</text>
+            </g>`;
+
+        // Helper: draw a drain pipe symbol (brown square)
+        const drainPipe = (cx, cy, id) => `
+            <g class="interactive-element" onclick="updateApplianceDetails('${id}')">
+                <circle cx="${cx}" cy="${cy}" r="16" fill="${drainGlow}" stroke="${drain}" stroke-width="2" class="glow-ring"/>
+                <rect x="${cx-7}" y="${cy-7}" width="14" height="14" fill="${drain}" opacity="0.5" class="symbol-shape"/>
+                <line x1="${cx-5}" y1="${cy}" x2="${cx+5}" y2="${cy}" stroke="var(--text-primary)" stroke-width="1.5"/>
+                <line x1="${cx}" y1="${cy-5}" x2="${cx}" y2="${cy+5}" stroke="var(--text-primary)" stroke-width="1.5"/>
+            </g>`;
+
+        // Helper: filter symbol (green leaf)
+        const filterSymbol = (cx, cy, id) => `
+            <g class="interactive-element" onclick="updateApplianceDetails('${id}')">
+                <circle cx="${cx}" cy="${cy}" r="16" fill="${filterGlow}" stroke="${filterColor}" stroke-width="2.5" class="glow-ring"/>
+                <text x="${cx}" y="${cy+4}" fill="${filterColor}" font-size="11" font-weight="700" text-anchor="middle" font-family="var(--font-en)">F</text>
+            </g>`;
+
+        // ── FLOOR PLAN ──────────────────────────────────────────
+        if (view === "floor") {
+            svgContent = `
+            <svg viewBox="0 0 900 1250" width="100%">
+                <defs>
+                    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+                        <path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="900" height="1200" fill="url(#grid)"/>
+
+                <!-- Walls (Scale: 2px = 1cm, 900×1200 = 450cm×600cm) -->
+                <rect x="0" y="0" width="900" height="40" fill="#374151" stroke="#4b5563" stroke-width="2"/>
+                <rect x="0" y="0" width="40" height="1200" fill="#374151" stroke="#4b5563" stroke-width="2"/>
+                <rect x="860" y="0" width="40" height="1200" fill="#374151" stroke="#4b5563" stroke-width="2"/>
+                <rect x="0" y="1160" width="900" height="40" fill="#374151" stroke="#4b5563" stroke-width="2"/>
+
+                <!-- Door (90cm = 180px, at bottom-left) -->
+                <rect x="40" y="1160" width="180" height="40" fill="var(--bg-color)"/>
+                <path d="M 40 1160 A 180 180 0 0 1 220 980 L 220 1160 Z" fill="none" stroke="var(--accent-orange)" stroke-width="2" stroke-dasharray="4,4"/>
+                <line x1="220" y1="1160" x2="220" y2="980" stroke="var(--accent-orange)" stroke-width="3"/>
+                <text x="238" y="1060" fill="var(--text-secondary)" font-size="14" font-family="var(--font-ar)">${tr.doorText}</text>
+
+                <!-- Countertops (60cm depth = 120px) -->
+                <rect x="40" y="40" width="120" height="554" fill="rgba(255,255,255,0.01)" stroke="var(--text-secondary)" stroke-width="1" stroke-dasharray="3,3"/>
+                <rect x="40" y="40" width="820" height="120" fill="rgba(255,255,255,0.01)" stroke="var(--text-secondary)" stroke-width="1" stroke-dasharray="3,3"/>
+                <rect x="740" y="40" width="120" height="1120" fill="rgba(255,255,255,0.01)" stroke="var(--text-secondary)" stroke-width="1" stroke-dasharray="3,3"/>
+                <rect x="560" y="1040" width="300" height="120" fill="rgba(255,255,255,0.01)" stroke="var(--text-secondary)" stroke-width="1" stroke-dasharray="3,3"/>
+
+                <!-- Appliances – Left Wall -->
+                <g class="interactive-element" onclick="updateApplianceDetails('washer')">
+                    <rect x="40" y="40" width="120" height="120" class="appliance-rect selected" data-id="washer"/>
+                    <text x="100" y="110" fill="var(--text-primary)" font-size="13" text-anchor="middle" font-family="var(--font-ar)">${tr.cabinetText}</text>
+                </g>
+                <g class="interactive-element" onclick="updateApplianceDetails('washer')">
+                    <rect x="40" y="160" width="120" height="120" class="appliance-rect" data-id="washer"/>
+                    <text x="100" y="230" fill="var(--text-primary)" font-size="13" text-anchor="middle" font-family="var(--font-ar)">${tr.washerText}</text>
+                </g>
+                <g class="interactive-element" onclick="updateApplianceDetails('oven')">
+                    <rect x="40" y="280" width="120" height="120" class="appliance-rect" data-id="oven"/>
+                    <text x="100" y="340" fill="var(--text-primary)" font-size="12" text-anchor="middle" font-family="var(--font-ar)">${tr.ovenText}</text>
+                </g>
+                <g class="interactive-element" onclick="updateApplianceDetails('fridge')">
+                    <rect x="40" y="400" width="140" height="194" class="appliance-rect" data-id="fridge"/>
+                    <text x="110" y="500" fill="var(--text-primary)" font-size="13" text-anchor="middle" font-family="var(--font-ar)">${tr.fridgeText}</text>
+                </g>
+
+                <!-- Appliances – Top Wall: Sink + Filter + Dishwasher -->
+                <!-- Sink (150cm = 300px, X: 286 to 586) -->
+                <g class="interactive-element" onclick="updateApplianceDetails('sink')">
+                    <rect x="286" y="40" width="300" height="120" class="appliance-rect" data-id="sink"/>
+                    <!-- Basin 1 -->
+                    <rect x="306" y="60" width="110" height="80" fill="none" stroke="var(--text-secondary)" stroke-width="1.5" rx="5"/>
+                    <circle cx="330" cy="100" r="14" fill="none" stroke="var(--text-secondary)" stroke-width="1.5"/>
+                    <circle cx="330" cy="100" r="2" fill="var(--text-secondary)"/>
+                    <!-- Basin 2 -->
+                    <rect x="436" y="60" width="110" height="80" fill="none" stroke="var(--text-secondary)" stroke-width="1.5" rx="5"/>
+                    <circle cx="470" cy="100" r="14" fill="none" stroke="var(--text-secondary)" stroke-width="1.5"/>
+                    <circle cx="470" cy="100" r="2" fill="var(--text-secondary)"/>
+                    <!-- Tap -->
+                    <path d="M 395 40 L 395 65 Q 395 75 385 75" fill="none" stroke="var(--text-secondary)" stroke-width="3"/>
+                    <text x="395" y="155" fill="var(--text-primary)" font-size="12" text-anchor="middle" font-family="var(--font-ar)">${tr.sinkText}</text>
+                </g>
+
+                <!-- Water Filter (under sink area, shown as small box) -->
+                <g class="interactive-element" onclick="updateApplianceDetails('water_filter')">
+                    <rect x="286" y="165" width="80" height="50" fill="rgba(163,230,53,0.08)" stroke="${filterColor}" stroke-width="2" stroke-dasharray="3,2" rx="4"/>
+                    <text x="326" y="195" fill="${filterColor}" font-size="11" text-anchor="middle" font-family="var(--font-ar)">${tr.filterText}</text>
+                </g>
+
+                <!-- Dishwasher (60cm = 120px, X: 586 to 706) -->
+                <g class="interactive-element" onclick="updateApplianceDetails('dishwasher')">
+                    <rect x="586" y="40" width="120" height="120" class="appliance-rect" data-id="dishwasher"/>
+                    <text x="646" y="110" fill="var(--text-primary)" font-size="12" text-anchor="middle" font-family="var(--font-ar)">${tr.dishwasherText}</text>
+                </g>
+
+                <!-- Hob – Right Wall (90cm = 180px, Y: 354 to 534) -->
+                <g class="interactive-element" onclick="updateApplianceDetails('hob')">
+                    <rect x="740" y="354" width="120" height="180" class="appliance-rect" data-id="hob"/>
+                    <circle cx="780" cy="390" r="14" fill="none" stroke="var(--text-secondary)" stroke-width="2"/>
+                    <circle cx="780" cy="444" r="21" fill="none" stroke="var(--text-secondary)" stroke-width="2"/>
+                    <circle cx="780" cy="498" r="14" fill="none" stroke="var(--text-secondary)" stroke-width="2"/>
+                    <circle cx="820" cy="408" r="11" fill="none" stroke="var(--text-secondary)" stroke-width="2"/>
+                    <circle cx="820" cy="478" r="11" fill="none" stroke="var(--text-secondary)" stroke-width="2"/>
+                    <text x="700" y="449" fill="var(--text-primary)" font-size="13" text-anchor="middle" font-family="var(--font-ar)" transform="rotate(-90 700 449)">${tr.stoveText}</text>
+                </g>
+
+                <!-- Coffee Corner – Bottom Wall -->
+                <g class="interactive-element" onclick="updateApplianceDetails('coffeecorner')">
+                    <rect x="560" y="1040" width="300" height="120" class="appliance-rect" data-id="coffeecorner"/>
+                    <text x="710" y="1105" fill="var(--text-primary)" font-size="14" text-anchor="middle" font-family="var(--font-ar)">${tr.coffeeText}</text>
+                </g>
+
+                <!-- Dining Table / Island -->
+                <g class="interactive-element" onclick="updateApplianceDetails('diningtable')">
+                    <rect x="360" y="450" width="180" height="380" fill="none" stroke="var(--text-primary)" stroke-width="2" rx="10"/>
+                    <rect x="310" y="500" width="40" height="55" fill="none" stroke="var(--text-secondary)" stroke-width="1.5" rx="3"/>
+                    <rect x="310" y="615" width="40" height="55" fill="none" stroke="var(--text-secondary)" stroke-width="1.5" rx="3"/>
+                    <rect x="310" y="730" width="40" height="55" fill="none" stroke="var(--text-secondary)" stroke-width="1.5" rx="3"/>
+                    <rect x="550" y="500" width="40" height="55" fill="none" stroke="var(--text-secondary)" stroke-width="1.5" rx="3"/>
+                    <rect x="550" y="615" width="40" height="55" fill="none" stroke="var(--text-secondary)" stroke-width="1.5" rx="3"/>
+                    <rect x="550" y="730" width="40" height="55" fill="none" stroke="var(--text-secondary)" stroke-width="1.5" rx="3"/>
+                    <text x="450" y="648" fill="var(--text-primary)" font-size="14" text-anchor="middle" font-family="var(--font-ar)">${tr.diningText}</text>
+                </g>
+
+                ${isPl ? `
+                <!-- ═══ PLUMBING LAYER ═══ -->
+                <!-- Cold valve – Washer -->
+                ${coldValve(80, 200, 'washer')}
+                <text x="98" y="205" fill="${cold}" font-size="11" font-weight="700">3/4"C</text>
+                <!-- Drain – Washer standpipe -->
+                ${drainPipe(80, 240, 'washer')}
+                <text x="98" y="245" fill="${drain}" font-size="10">2" D</text>
+
+                <!-- Cold + Hot valves – Sink (double: 2 × cold, 2 × hot) -->
+                ${coldValve(320, 155, 'sink')}
+                <text x="338" y="160" fill="${cold}" font-size="10" font-weight="700">½"C</text>
+                ${hotValve(360, 155, 'sink')}
+                <text x="378" y="160" fill="${hot}" font-size="10" font-weight="700">½"H</text>
+                ${coldValve(440, 155, 'sink')}
+                <text x="458" y="160" fill="${cold}" font-size="10" font-weight="700">½"C</text>
+                ${hotValve(480, 155, 'sink')}
+                <text x="498" y="160" fill="${hot}" font-size="10" font-weight="700">½"H</text>
+                <!-- Drain – Sink -->
+                ${drainPipe(400, 100, 'sink')}
+                <text x="418" y="105" fill="${drain}" font-size="10">2" D</text>
+
+                <!-- Water Filter -->
+                ${filterSymbol(326, 220, 'water_filter')}
+                <text x="350" y="225" fill="${filterColor}" font-size="10" font-weight="700">¼" Feed</text>
+                <!-- Reject line -->
+                <path d="M 326 230 Q 326 260 340 280 Q 356 310 370 320" fill="none" stroke="${filterColor}" stroke-width="1.5" stroke-dasharray="3,2"/>
+                <text x="375" y="325" fill="${filterColor}" font-size="9">¼" Reject</text>
+
+                <!-- Cold valve – Dishwasher (inside sink cabinet) -->
+                ${coldValve(560, 155, 'dishwasher')}
+                <text x="578" y="160" fill="${cold}" font-size="10" font-weight="700">¾"C</text>
+                <!-- Drain – Dishwasher (high loop back to sink waste) -->
+                ${drainPipe(606, 90, 'dishwasher')}
+                <path d="M 610 100 Q 610 130 580 140 Q 560 150 540 140 Q 500 130 480 120" fill="none" stroke="${drain}" stroke-width="1.5" stroke-dasharray="3,2"/>
+                <text x="620" y="95" fill="${drain}" font-size="10">1.5" D (high loop)</text>
+
+                <!-- Optional cold line – Fridge -->
+                ${coldValve(80, 490, 'fridge')}
+                <text x="98" y="495" fill="${cold}" font-size="10">¼"C opt.</text>
+
+                <!-- Main drain routing line (2" waste from sink area to main stack at right) -->
+                <path d="M 420 110 L 760 110" fill="none" stroke="${drain}" stroke-width="2.5" stroke-dasharray="6,3"/>
+                <text x="590" y="108" fill="${drain}" font-size="10" text-anchor="middle">→ Main 3" Stack</text>
+
+                <!-- Washer drain to main stack -->
+                <path d="M 80 240 L 80 270 L 760 270" fill="none" stroke="${drain}" stroke-width="2" stroke-dasharray="5,3"/>
+
+                ` : `
+                <!-- ═══ ELECTRICAL LAYER ═══ -->
+                <!-- 1. Washer socket inside adjacent cabinet -->
+                ${elecSocket(100, 140, elecBlue, elecBlueG, 'washer')}
+                <!-- 2. Oven high-power socket -->
+                <g class="interactive-element" onclick="updateApplianceDetails('oven')">
+                    <circle cx="100" cy="320" r="16" fill="${elecOrangeG}" stroke="${elecOrange}" stroke-width="2" class="glow-ring"/>
+                    <circle cx="100" cy="320" r="7" fill="none" stroke="var(--text-primary)" stroke-width="1.5" class="symbol-shape"/>
+                    <line x1="93" y1="313" x2="107" y2="327" stroke="var(--text-primary)" stroke-width="1.5"/>
+                    <line x1="107" y1="313" x2="93" y2="327" stroke="var(--text-primary)" stroke-width="1.5"/>
+                </g>
+                <!-- 3. Fridge socket -->
+                ${elecSocket(100, 520, elecBlue, elecBlueG, 'fridge')}
+                <!-- 4. Dishwasher socket placed INSIDE SINK CABINET (not behind dishwasher) -->
+                ${elecSocket(340, 140, elecBlue, elecBlueG, 'dishwasher')}
+                <path d="M 586 100 Q 586 140 356 140" fill="none" stroke="${elecBlue}" stroke-width="1.5" stroke-dasharray="3,3"/>
+                <!-- 5. Hob socket -->
+                <g class="interactive-element" onclick="updateApplianceDetails('hob')">
+                    <circle cx="800" cy="444" r="16" fill="${elecOrangeG}" stroke="${elecOrange}" stroke-width="2" class="glow-ring"/>
+                    <circle cx="800" cy="444" r="7" fill="none" stroke="var(--text-primary)" stroke-width="1.5" class="symbol-shape"/>
+                    <line x1="793" y1="437" x2="807" y2="451" stroke="var(--text-primary)" stroke-width="1.5"/>
+                    <line x1="807" y1="437" x2="793" y2="451" stroke="var(--text-primary)" stroke-width="1.5"/>
+                </g>
+                <!-- 6. Coffee corner sockets -->
+                ${elecSocket(680, 1100, elecGreen, elecGreenG, 'coffeecorner')}
+                ${elecSocket(800, 1100, elecGreen, elecGreenG, 'coffeecorner')}
+                <!-- 7. Dining table floor box -->
+                <g class="interactive-element" onclick="updateApplianceDetails('diningtable')">
+                    <circle cx="450" cy="650" r="16" fill="${elecPurpleG}" stroke="${elecPurple}" stroke-width="2" class="glow-ring"/>
+                    <rect x="442" y="642" width="16" height="16" fill="none" stroke="var(--text-primary)" stroke-width="1.5" class="symbol-shape"/>
+                    <circle cx="450" cy="650" r="4" fill="var(--text-primary)"/>
+                </g>
+                <!-- 8. Light switches -->
+                <g class="interactive-element" onclick="updateApplianceDetails('door_switches')">
+                    <circle cx="230" cy="1120" r="16" fill="rgba(234,179,8,0.2)" stroke="#eab308" stroke-width="2" class="glow-ring"/>
+                    <text x="225" y="1126" fill="var(--text-primary)" font-size="16" font-weight="700" class="symbol-shape">S</text>
+                    <line x1="223" y1="1115" x2="237" y2="1125" stroke="var(--text-primary)" stroke-width="1.5"/>
+                </g>
+                `}
+
+                <!-- Dimension Lines -->
+                <g stroke="var(--text-secondary)" stroke-width="1">
+                    <line x1="40" y1="1215" x2="860" y2="1215"/>
+                    <line x1="40" y1="1210" x2="40" y2="1220"/>
+                    <line x1="860" y1="1210" x2="860" y2="1220"/>
+                </g>
+                <text x="450" y="1240" fill="var(--text-primary)" font-size="14" text-anchor="middle" font-family="var(--font-en)">${dl.hTotal}</text>
+                <g stroke="var(--text-secondary)" stroke-width="1">
+                    <line x1="885" y1="40" x2="885" y2="1160"/>
+                    <line x1="880" y1="40" x2="890" y2="40"/>
+                    <line x1="880" y1="1160" x2="890" y2="1160"/>
+                </g>
+                <text x="895" y="600" fill="var(--text-primary)" font-size="14" text-anchor="middle" font-family="var(--font-en)" transform="rotate(90 895 600)">${dl.vTotal}</text>
+            </svg>`;
+        }
+
+        // ── LEFT WALL ──────────────────────────────────────────
+        else if (view === "left") {
+            svgContent = `
+            <svg viewBox="0 0 1200 620" width="100%">
+                <rect x="0" y="0" width="1200" height="560" fill="rgba(255,255,255,0.01)" stroke="var(--text-secondary)" stroke-width="3"/>
+                <line x1="0" y1="560" x2="1200" y2="560" stroke="#10b981" stroke-width="4"/>
+                <text x="1070" y="585" fill="#10b981" font-size="13" font-family="var(--font-ar)">مستوى البلاط النهائي (FFL)</text>
+                <!-- Countertop at 90cm = 180px (Y=380) -->
+                <line x1="0" y1="380" x2="600" y2="380" stroke="var(--text-primary)" stroke-width="2"/>
+                <!-- 60cm Cabinet (0-120px) -->
+                <rect x="0" y="80" width="120" height="480" fill="rgba(255,255,255,0.03)" stroke="var(--text-secondary)" stroke-width="1"/>
+                <text x="60" y="300" fill="var(--text-secondary)" font-size="13" text-anchor="middle" font-family="var(--font-ar)" transform="rotate(-90 60 300)">${tr.cabinetText}</text>
+                <!-- Washer (120-240px) -->
+                <rect x="120" y="380" width="120" height="180" fill="rgba(255,255,255,0.03)" stroke="var(--text-secondary)" stroke-width="2"/>
+                <circle cx="180" cy="470" r="38" fill="none" stroke="var(--text-secondary)" stroke-width="1.5"/>
+                <circle cx="180" cy="470" r="28" fill="none" stroke="var(--text-secondary)" stroke-width="1.5"/>
+                <rect x="142" y="393" width="76" height="14" fill="none" stroke="var(--text-secondary)" stroke-width="1"/>
+                <text x="180" y="478" fill="var(--text-primary)" font-size="12" text-anchor="middle" font-family="var(--font-ar)">${tr.washerText}</text>
+                <!-- Oven/Microwave Column (240-360px) -->
+                <rect x="240" y="80" width="120" height="480" fill="rgba(255,255,255,0.02)" stroke="var(--text-secondary)" stroke-width="1"/>
+                <rect x="250" y="380" width="100" height="120" fill="rgba(255,255,255,0.04)" stroke="var(--text-primary)" stroke-width="1.5"/>
+                <rect x="260" y="395" width="80" height="85" fill="none" stroke="var(--text-secondary)" stroke-width="1.5"/>
+                <line x1="265" y1="408" x2="335" y2="408" stroke="var(--text-secondary)" stroke-width="3"/>
+                <text x="300" y="445" fill="var(--accent-orange)" font-size="12" text-anchor="middle" font-family="var(--font-ar)">فرن مدمج</text>
+                <rect x="250" y="280" width="100" height="80" fill="rgba(255,255,255,0.04)" stroke="var(--text-primary)" stroke-width="1.5"/>
+                <text x="300" y="328" fill="var(--text-primary)" font-size="11" text-anchor="middle" font-family="var(--font-ar)">مايكرويف</text>
+                <!-- Fridge (360-554px) -->
+                <rect x="360" y="190" width="194" height="370" fill="rgba(255,255,255,0.03)" stroke="var(--text-secondary)" stroke-width="2" rx="4"/>
+                <line x1="457" y1="190" x2="457" y2="560" stroke="var(--text-secondary)" stroke-width="1.5"/>
+                <rect x="440" y="300" width="6" height="80" fill="var(--text-secondary)"/>
+                <rect x="468" y="300" width="6" height="80" fill="var(--text-secondary)"/>
+                <text x="457" y="248" fill="var(--text-primary)" font-size="13" text-anchor="middle" font-family="var(--font-ar)">${tr.fridgeText}</text>
+                <!-- Door -->
+                <rect x="1020" y="140" width="180" height="420" fill="none" stroke="var(--text-secondary)" stroke-width="3"/>
+                <circle cx="1040" cy="350" r="6" fill="var(--text-secondary)"/>
+                <text x="1110" y="320" fill="var(--text-secondary)" font-size="13" text-anchor="middle" font-family="var(--font-ar)">${tr.doorText}</text>
+
+                ${isPl ? `
+                <!-- PLUMBING LEFT WALL -->
+                <!-- Washer cold valve (Y:470 = 45cm FFL from 560) → 560-90=470 -->
+                ${coldValve(60, 470, 'washer')}
+                <line x1="76" y1="470" x2="100" y2="470" stroke="${cold}" stroke-width="1.5"/>
+                <text x="105" y="475" fill="${cold}" font-size="12" font-weight="700">3/4"C 50cm</text>
+                <!-- Washer drain standpipe -->
+                ${drainPipe(60, 420, 'washer')}
+                <line x1="60" y1="404" x2="60" y2="380" stroke="${drain}" stroke-width="2"/>
+                <text x="80" y="415" fill="${drain}" font-size="11" font-weight="700">2" Standpipe</text>
+                <!-- Fridge optional cold line -->
+                ${coldValve(390, 470, 'fridge')}
+                <text x="408" y="475" fill="${cold}" font-size="11">¼"C opt.</text>
+                ` : `
+                <!-- ELECTRICAL LEFT WALL -->
+                <!-- Washer socket (45cm from floor → 560-90 = 470) -->
+                <g class="interactive-element" onclick="updateApplianceDetails('washer')">
+                    <circle cx="60" cy="470" r="14" fill="${elecBlueG}" stroke="${elecBlue}" stroke-width="2" class="glow-ring"/>
+                    <circle cx="60" cy="470" r="6" fill="none" stroke="var(--text-primary)" stroke-width="1.5" class="symbol-shape"/>
+                    <line x1="60" y1="470" x2="78" y2="470" stroke="${elecBlue}" stroke-width="1.5"/>
+                    <text x="83" y="475" fill="${elecBlue}" font-size="12" font-weight="700">45cm</text>
+                    <path d="M 60 470 C 100 470, 100 500, 150 500" fill="none" stroke="${elecBlue}" stroke-width="1.5" stroke-dasharray="2,2"/>
+                </g>
+                <!-- Oven socket (60cm → Y:440) -->
+                <g class="interactive-element" onclick="updateApplianceDetails('oven')">
+                    <circle cx="300" cy="440" r="14" fill="${elecOrangeG}" stroke="${elecOrange}" stroke-width="2" class="glow-ring"/>
+                    <circle cx="300" cy="440" r="6" fill="none" stroke="var(--text-primary)" stroke-width="1.5" class="symbol-shape"/>
+                    <line x1="300" y1="440" x2="318" y2="440" stroke="${elecOrange}" stroke-width="1.5"/>
+                    <text x="323" y="445" fill="${elecOrange}" font-size="12" font-weight="700">60cm</text>
+                </g>
+                <!-- Microwave socket (120cm → Y:320) -->
+                <g class="interactive-element" onclick="updateApplianceDetails('microwave')">
+                    <circle cx="300" cy="320" r="14" fill="${elecBlueG}" stroke="${elecBlue}" stroke-width="2" class="glow-ring"/>
+                    <circle cx="300" cy="320" r="6" fill="none" stroke="var(--text-primary)" stroke-width="1.5" class="symbol-shape"/>
+                    <line x1="300" y1="320" x2="318" y2="320" stroke="${elecBlue}" stroke-width="1.5"/>
+                    <text x="323" y="325" fill="${elecBlue}" font-size="12" font-weight="700">120cm</text>
+                </g>
+                <!-- Fridge socket (120cm → Y:320) -->
+                <g class="interactive-element" onclick="updateApplianceDetails('fridge')">
+                    <circle cx="390" cy="320" r="14" fill="${elecBlueG}" stroke="${elecBlue}" stroke-width="2" class="glow-ring"/>
+                    <circle cx="390" cy="320" r="6" fill="none" stroke="var(--text-primary)" stroke-width="1.5" class="symbol-shape"/>
+                    <line x1="390" y1="320" x2="408" y2="320" stroke="${elecBlue}" stroke-width="1.5"/>
+                    <text x="413" y="325" fill="${elecBlue}" font-size="12" font-weight="700">120cm</text>
+                </g>
+                <!-- Light switches (100cm → Y:360) -->
+                <g class="interactive-element" onclick="updateApplianceDetails('door_switches')">
+                    <circle cx="980" cy="360" r="14" fill="rgba(234,179,8,0.2)" stroke="#eab308" stroke-width="2" class="glow-ring"/>
+                    <circle cx="980" cy="360" r="6" fill="none" stroke="var(--text-primary)" stroke-width="1.5" class="symbol-shape"/>
+                    <line x1="980" y1="360" x2="962" y2="360" stroke="#eab308" stroke-width="1.5"/>
+                    <text x="920" y="365" fill="#eab308" font-size="12" font-weight="700">100cm</text>
+                </g>
+                `}
+            </svg>`;
+        }
+
+        // ── TOP WALL ───────────────────────────────────────────
+        else if (view === "top") {
+            svgContent = `
+            <svg viewBox="0 0 900 640" width="100%">
+                <rect x="0" y="0" width="900" height="560" fill="rgba(255,255,255,0.01)" stroke="var(--text-secondary)" stroke-width="3"/>
+                <line x1="0" y1="560" x2="900" y2="560" stroke="#10b981" stroke-width="4"/>
+                <text x="800" y="585" fill="#10b981" font-size="12" font-family="var(--font-ar)">مستوى البلاط النهائي (FFL)</text>
+                <!-- Countertop at 90cm (Y=380) -->
+                <line x1="0" y1="380" x2="900" y2="380" stroke="var(--text-primary)" stroke-width="2"/>
+                <rect x="0" y="380" width="900" height="180" fill="rgba(255,255,255,0.02)" stroke="var(--border-color)" stroke-width="0.5"/>
+                <!-- Window above sink -->
+                <rect x="243" y="80" width="300" height="180" fill="rgba(6,182,212,0.05)" stroke="var(--text-secondary)" stroke-width="2"/>
+                <line x1="393" y1="80" x2="393" y2="260" stroke="var(--text-secondary)" stroke-width="1.5"/>
+                <text x="393" y="200" fill="var(--text-secondary)" font-size="12" text-anchor="middle" font-family="var(--font-ar)">نافذة فوق المجلى</text>
+
+                <!-- Double Sink (150cm=300px, X:143 to 586, showing at Y:380 area) -->
+                <g class="interactive-element" onclick="updateApplianceDetails('sink')">
+                    <!-- Basin 1 (143-293cm → X:286-586) -->
+                    <rect x="143" y="380" width="150" height="160" fill="rgba(255,255,255,0.03)" stroke="var(--text-primary)" stroke-width="1.5"/>
+                    <rect x="155" y="392" width="126" height="100" fill="none" stroke="var(--text-secondary)" stroke-width="1.5" rx="4"/>
+                    <circle cx="218" cy="490" r="8" fill="none" stroke="var(--text-secondary)" stroke-width="1.5"/>
+                    <!-- Basin 2 -->
+                    <rect x="293" y="380" width="150" height="160" fill="rgba(255,255,255,0.03)" stroke="var(--text-primary)" stroke-width="1.5"/>
+                    <rect x="305" y="392" width="126" height="100" fill="none" stroke="var(--text-secondary)" stroke-width="1.5" rx="4"/>
+                    <circle cx="368" cy="490" r="8" fill="none" stroke="var(--text-secondary)" stroke-width="1.5"/>
+                    <!-- Tap -->
+                    <path d="M 250" y="330 L 250 360 Q 250 370 240 370" fill="none" stroke="var(--text-secondary)" stroke-width="2.5"/>
+                    <text x="244" y="358" fill="var(--text-primary)" font-size="13" text-anchor="middle" font-family="var(--font-ar)">${tr.sinkText}</text>
+                </g>
+
+                <!-- Water Filter box under sink -->
+                <g class="interactive-element" onclick="updateApplianceDetails('water_filter')">
+                    <rect x="143" y="510" width="100" height="50" fill="rgba(163,230,53,0.1)" stroke="${filterColor}" stroke-width="2" stroke-dasharray="3,2" rx="5"/>
+                    <text x="193" y="540" fill="${filterColor}" font-size="11" text-anchor="middle" font-family="var(--font-ar)">${tr.filterText}</text>
+                </g>
+
+                <!-- Dishwasher (60cm=120px, X:443 to 563) -->
+                <g class="interactive-element" onclick="updateApplianceDetails('dishwasher')">
+                    <rect x="443" y="380" width="120" height="180" fill="rgba(255,255,255,0.03)" stroke="var(--text-secondary)" stroke-width="2"/>
+                    <rect x="453" y="390" width="100" height="20" fill="none" stroke="var(--text-secondary)" stroke-width="1"/>
+                    <circle cx="463" cy="400" r="3" fill="var(--text-secondary)"/>
+                    <text x="503" y="470" fill="var(--text-primary)" font-size="12" text-anchor="middle" font-family="var(--font-ar)">${tr.dishwasherText}</text>
+                </g>
+
+                <!-- Safety Zone Label -->
+                <rect x="100" y="22" width="450" height="35" fill="rgba(239,68,68,0.1)" stroke="var(--danger)" stroke-width="1" rx="5"/>
+                <text x="325" y="44" fill="var(--danger)" font-size="12" font-weight="700" text-anchor="middle" font-family="var(--font-ar)">
+                    ⚠️ مسافة أمان: 60 سم حول حوض المجلى بدون مقابس كهربائية
+                </text>
+
+                ${isPl ? `
+                <!-- PLUMBING TOP WALL -->
+                <!-- Sink: Cold valves (×2) + Hot valves (×2) -->
+                ${coldValve(180, 470, 'sink')}
+                <text x="198" y="475" fill="${cold}" font-size="10">½"C</text>
+                ${hotValve(220, 470, 'sink')}
+                <text x="238" y="475" fill="${hot}" font-size="10">½"H</text>
+                ${coldValve(330, 470, 'sink')}
+                <text x="348" y="475" fill="${cold}" font-size="10">½"C</text>
+                ${hotValve(370, 470, 'sink')}
+                <text x="388" y="475" fill="${hot}" font-size="10">½"H</text>
+                <!-- Sink P-trap drain -->
+                ${drainPipe(270, 520, 'sink')}
+                <text x="290" y="525" fill="${drain}" font-size="10">2" P-Trap</text>
+                <!-- Water filter cold feed T -->
+                ${filterSymbol(165, 520, 'water_filter')}
+                <line x1="165" y1="504" x2="165" y2="470" stroke="${filterColor}" stroke-width="1.5" stroke-dasharray="2,2"/>
+                <text x="185" y="520" fill="${filterColor}" font-size="10">¼"C T-jct</text>
+                <!-- Filter reject line above P-trap -->
+                <path d="M 165 535 Q 165 550 200 560 Q 230 570 260 540" fill="none" stroke="${filterColor}" stroke-width="1.5" stroke-dasharray="3,2"/>
+                <text x="215" y="572" fill="${filterColor}" font-size="9">¼" Reject→P-trap</text>
+                <!-- Dishwasher cold valve -->
+                ${coldValve(470, 470, 'dishwasher')}
+                <text x="488" y="475" fill="${cold}" font-size="10">¾"C</text>
+                <!-- Dishwasher high-loop drain -->
+                ${drainPipe(520, 350, 'dishwasher')}
+                <path d="M 520 366 Q 520 390 490 400 Q 450 410 420 400 Q 390 390 370 380" fill="none" stroke="${drain}" stroke-width="1.5" stroke-dasharray="3,2"/>
+                <text x="530" y="355" fill="${drain}" font-size="9">1.5" high-loop</text>
+                ` : `
+                <!-- ELECTRICAL TOP WALL -->
+                <!-- Dishwasher socket INSIDE SINK CABINET at 45cm (Y:470) -->
+                <g class="interactive-element" onclick="updateApplianceDetails('dishwasher')">
+                    <circle cx="290" cy="470" r="14" fill="${elecBlueG}" stroke="${elecBlue}" stroke-width="2" class="glow-ring"/>
+                    <circle cx="290" cy="470" r="6" fill="none" stroke="var(--text-primary)" stroke-width="1.5" class="symbol-shape"/>
+                    <line x1="290" y1="470" x2="272" y2="470" stroke="${elecBlue}" stroke-width="1.5"/>
+                    <text x="225" y="475" fill="${elecBlue}" font-size="12" font-weight="700">45cm</text>
+                    <path d="M 290 470 Q 380 470 455 430" fill="none" stroke="${elecBlue}" stroke-width="1.5" stroke-dasharray="3,3"/>
+                </g>
+                <!-- Water filter UV socket (optional) inside cabinet -->
+                <g class="interactive-element" onclick="updateApplianceDetails('water_filter')">
+                    <circle cx="165" cy="520" r="13" fill="rgba(163,230,53,0.2)" stroke="${filterColor}" stroke-width="2" class="glow-ring"/>
+                    <circle cx="165" cy="520" r="5" fill="none" stroke="var(--text-primary)" stroke-width="1.5" class="symbol-shape"/>
+                    <text x="183" y="524" fill="${filterColor}" font-size="10">opt. 13A</text>
+                </g>
+                `}
+            </svg>`;
+        }
+
+        // ── RIGHT WALL ─────────────────────────────────────────
+        else if (view === "right") {
+            svgContent = `
+            <svg viewBox="0 0 1200 620" width="100%">
+                <rect x="0" y="0" width="1200" height="560" fill="rgba(255,255,255,0.01)" stroke="var(--text-secondary)" stroke-width="3"/>
+                <line x1="0" y1="560" x2="1200" y2="560" stroke="#10b981" stroke-width="4"/>
+                <text x="1070" y="585" fill="#10b981" font-size="12" font-family="var(--font-ar)">مستوى البلاط النهائي (FFL)</text>
+                <line x1="0" y1="380" x2="1200" y2="380" stroke="var(--text-primary)" stroke-width="2"/>
+                <rect x="0" y="380" width="1200" height="180" fill="rgba(255,255,255,0.02)" stroke="var(--border-color)" stroke-width="0.5"/>
+                <!-- Hob (90cm=180px centered at 444) -->
+                <g class="interactive-element" onclick="updateApplianceDetails('hob')">
+                    <rect x="354" y="375" width="180" height="10" fill="var(--text-primary)"/>
+                    <rect x="354" y="385" width="180" height="175" fill="rgba(255,255,255,0.03)" stroke="var(--text-secondary)" stroke-width="1"/>
+                    <circle cx="394" cy="405" r="10" fill="none" stroke="var(--text-secondary)" stroke-width="1.5"/>
+                    <circle cx="494" cy="405" r="10" fill="none" stroke="var(--text-secondary)" stroke-width="1.5"/>
+                    <line x1="374" y1="435" x2="514" y2="435" stroke="var(--text-secondary)" stroke-width="2"/>
+                    <text x="444" y="475" fill="var(--text-primary)" font-size="14" text-anchor="middle" font-family="var(--font-ar)">${tr.stoveText}</text>
+                </g>
+                <!-- Hood -->
+                <g class="interactive-element" onclick="updateApplianceDetails('hood')">
+                    <rect x="424" y="0" width="40" height="150" fill="rgba(255,255,255,0.04)" stroke="var(--text-secondary)" stroke-width="1"/>
+                    <path d="M 424 150 L 374 210 L 514 210 L 464 150 Z" fill="rgba(255,255,255,0.08)" stroke="var(--text-primary)" stroke-width="1.5"/>
+                    <rect x="374" y="210" width="140" height="20" fill="rgba(255,255,255,0.1)" stroke="var(--text-primary)" stroke-width="1.5"/>
+                    <text x="444" y="200" fill="var(--text-primary)" font-size="11" text-anchor="middle" font-family="var(--font-ar)">${tr.hoodText}</text>
+                </g>
+
+                ${isPl ? `
+                <!-- PLUMBING RIGHT WALL: No plumbing on this wall -->
+                <rect x="280" y="220" width="320" height="50" fill="rgba(255,255,255,0.02)" stroke="var(--text-secondary)" stroke-width="1" rx="6" stroke-dasharray="4,2"/>
+                <text x="440" y="250" fill="var(--text-secondary)" font-size="13" text-anchor="middle" font-family="var(--font-ar)">لا توجد سباكة على هذا الجدار</text>
+                ` : `
+                <!-- ELECTRICAL RIGHT WALL -->
+                <!-- Hob socket at 60cm (Y:440) -->
+                <g class="interactive-element" onclick="updateApplianceDetails('hob')">
+                    <circle cx="444" cy="440" r="14" fill="${elecOrangeG}" stroke="${elecOrange}" stroke-width="2" class="glow-ring"/>
+                    <circle cx="444" cy="440" r="6" fill="none" stroke="var(--text-primary)" stroke-width="1.5" class="symbol-shape"/>
+                    <line x1="444" y1="440" x2="426" y2="440" stroke="${elecOrange}" stroke-width="1.5"/>
+                    <text x="370" y="445" fill="${elecOrange}" font-size="12" font-weight="700">60cm</text>
+                </g>
+                <!-- Hood socket at 190cm (Y:180) -->
+                <g class="interactive-element" onclick="updateApplianceDetails('hood')">
+                    <circle cx="444" cy="120" r="14" fill="${elecBlueG}" stroke="${elecBlue}" stroke-width="2" class="glow-ring"/>
+                    <circle cx="444" cy="120" r="6" fill="none" stroke="var(--text-primary)" stroke-width="1.5" class="symbol-shape"/>
+                    <line x1="444" y1="120" x2="462" y2="120" stroke="${elecBlue}" stroke-width="1.5"/>
+                    <text x="470" y="125" fill="${elecBlue}" font-size="12" font-weight="700">190cm</text>
+                </g>
+                `}
+            </svg>`;
+        }
+
+        // ── BOTTOM WALL ────────────────────────────────────────
+        else if (view === "bottom") {
+            svgContent = `
+            <svg viewBox="0 0 900 620" width="100%">
+                <rect x="0" y="0" width="900" height="560" fill="rgba(255,255,255,0.01)" stroke="var(--text-secondary)" stroke-width="3"/>
+                <line x1="0" y1="560" x2="900" y2="560" stroke="#10b981" stroke-width="4"/>
+                <text x="800" y="585" fill="#10b981" font-size="12" font-family="var(--font-ar)">مستوى البلاط النهائي (FFL)</text>
+                <!-- Door (90cm=180px) -->
+                <rect x="0" y="140" width="180" height="420" fill="none" stroke="var(--text-secondary)" stroke-width="3"/>
+                <circle cx="160" cy="350" r="6" fill="var(--text-secondary)"/>
+                <text x="90" y="320" fill="var(--text-secondary)" font-size="13" text-anchor="middle" font-family="var(--font-ar)">${tr.doorText}</text>
+                <!-- Coffee Corner (300-450cm → X:600-900, 60cm depth) -->
+                <rect x="600" y="380" width="300" height="180" fill="rgba(255,255,255,0.03)" stroke="var(--text-primary)" stroke-width="2"/>
+                <line x1="600" y1="380" x2="900" y2="380" stroke="var(--text-primary)" stroke-width="3"/>
+                <text x="750" y="470" fill="var(--text-primary)" font-size="15" text-anchor="middle" font-family="var(--font-ar)">${tr.coffeeText}</text>
+                <rect x="650" y="280" width="60" height="100" fill="none" stroke="var(--text-secondary)" stroke-width="1.5" rx="5"/>
+                <rect x="750" y="300" width="50" height="80" fill="none" stroke="var(--text-secondary)" stroke-width="1.5" rx="5"/>
+
+                ${isPl ? `
+                <!-- PLUMBING BOTTOM WALL: No plumbing -->
+                <rect x="200" y="220" width="400" height="50" fill="rgba(255,255,255,0.02)" stroke="var(--text-secondary)" stroke-width="1" rx="6" stroke-dasharray="4,2"/>
+                <text x="400" y="250" fill="var(--text-secondary)" font-size="13" text-anchor="middle" font-family="var(--font-ar)">لا توجد سباكة على هذا الجدار</text>
+                ` : `
+                <!-- ELECTRICAL BOTTOM WALL -->
+                <!-- Light switches at 100cm (Y:360) -->
+                <g class="interactive-element" onclick="updateApplianceDetails('door_switches')">
+                    <circle cx="230" cy="360" r="14" fill="rgba(234,179,8,0.2)" stroke="#eab308" stroke-width="2" class="glow-ring"/>
+                    <circle cx="230" cy="360" r="6" fill="none" stroke="var(--text-primary)" stroke-width="1.5" class="symbol-shape"/>
+                    <line x1="230" y1="360" x2="212" y2="360" stroke="#eab308" stroke-width="1.5"/>
+                    <text x="158" y="365" fill="#eab308" font-size="12" font-weight="700">100cm</text>
+                </g>
+                <!-- Coffee Corner sockets at 115cm (Y:330) -->
+                <g class="interactive-element" onclick="updateApplianceDetails('coffeecorner')">
+                    <circle cx="700" cy="330" r="14" fill="${elecGreenG}" stroke="${elecGreen}" stroke-width="2" class="glow-ring"/>
+                    <circle cx="700" cy="330" r="6" fill="none" stroke="var(--text-primary)" stroke-width="1.5" class="symbol-shape"/>
+                    <line x1="700" y1="330" x2="718" y2="330" stroke="${elecGreen}" stroke-width="1.5"/>
+                    <text x="725" y="335" fill="${elecGreen}" font-size="12" font-weight="700">115cm</text>
+                    <circle cx="830" cy="330" r="14" fill="${elecGreenG}" stroke="${elecGreen}" stroke-width="2" class="glow-ring"/>
+                    <circle cx="830" cy="330" r="6" fill="none" stroke="var(--text-primary)" stroke-width="1.5" class="symbol-shape"/>
+                    <line x1="830" y1="330" x2="812" y2="330" stroke="${elecGreen}" stroke-width="1.5"/>
+                    <text x="754" y="335" fill="${elecGreen}" font-size="12" font-weight="700">115cm</text>
+                </g>
+                `}
+            </svg>`;
+        }
+
+        container.innerHTML = svgContent;
+    }
+
+    </script>
+</body>
+</html>
